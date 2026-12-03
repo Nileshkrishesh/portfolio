@@ -538,6 +538,16 @@ export const certifications: Certification[] = [
     featured: true,
   },
   {
+    id: 'oracle-ai-database',
+    name: 'Oracle AI Database Certified Foundations Associate',
+    issuer: 'Oracle University',
+    date: 'November 2026',
+    credentialId: 'Oracle Certified · Valid until Nov 01, 2028',
+    credentialUrl:
+      'https://drive.google.com/file/d/1gout7dwGM1trWeLnAsSIkzjh5ExizzWJ/view?usp=sharing',
+    featured: true,
+  },
+  {
     id: 'oracle-ai-agent',
     name: 'Oracle Fusion AI Agent Studio Certified Foundations Associate – Rel 1',
     issuer: 'Oracle',
@@ -557,14 +567,6 @@ export const certifications: Certification[] = [
     featured: true,
   },
   {
-    id: 'thingqbator-ml',
-    name: 'Machine Learning and Image Processing – Certificate of Excellence',
-    issuer: 'thingQbator (Nasscom Foundation)',
-    date: '2025',
-    credentialUrl:
-      'https://drive.google.com/file/d/1Pwz6KfxmgQut1O54aLTGb3u6L5qeVhV7/view?usp=drive_link',
-  },
-  {
     id: 'dtu-hardware',
     name: 'North India Biggest Hardware Edition – Appreciation Certificate',
     issuer: 'Delhi Technological University (DTU)',
@@ -572,6 +574,14 @@ export const certifications: Certification[] = [
     credentialUrl:
       'https://drive.google.com/file/d/1hhAOmQNpxfFCXZuX9MnfV_HKaBLrDGJW/view?usp=drive_link',
     featured: true,
+  },
+  {
+    id: 'thingqbator-ml',
+    name: 'Machine Learning and Image Processing – Certificate of Excellence',
+    issuer: 'thingQbator (Nasscom Foundation)',
+    date: '2025',
+    credentialUrl:
+      'https://drive.google.com/file/d/1Pwz6KfxmgQut1O54aLTGb3u6L5qeVhV7/view?usp=drive_link',
   },
   {
     id: 'advitiya-fastline',
