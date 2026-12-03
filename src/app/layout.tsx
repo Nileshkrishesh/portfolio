@@ -38,10 +38,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = getSiteUrl()
 
+const shareDescription =
+  'B.Tech Robotics & AI (9.06 CGPA) · Research Intern at CAIR, IIT Mandi · UTokyo GCI Finalist. Embedded IoT, path planning & ML.'
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${personalInfo.name} — ${personalInfo.positioning}`,
-  description: personalInfo.heroSummary,
+  description: shareDescription,
   keywords: [
     personalInfo.name,
     'Robotics Engineering',
@@ -65,25 +68,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: '/',
-    siteName: `${personalInfo.name} — Portfolio`,
-    title: `${personalInfo.name} — ${personalInfo.title}`,
-    description: personalInfo.heroSummary,
-    images: personalInfo.image
-      ? [
-          {
-            url: personalInfo.image,
-            width: 800,
-            height: 800,
-            alt: `${personalInfo.name} — ${personalInfo.positioning}`,
-          },
-        ]
-      : undefined,
+    siteName: `${personalInfo.name} · Portfolio`,
+    title: `${personalInfo.name} — ${personalInfo.positioning}`,
+    description: shareDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${personalInfo.name} — ${personalInfo.title}`,
-    description: personalInfo.heroSummary,
-    images: personalInfo.image ? [personalInfo.image] : undefined,
+    title: `${personalInfo.name} — ${personalInfo.positioning}`,
+    description: shareDescription,
   },
   robots: {
     index: true,

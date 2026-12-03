@@ -3,5 +3,11 @@ export function getSiteUrl(): string {
   if (configured) {
     return configured.replace(/\/+$/, '')
   }
-  return 'https://nileshgupta.dev'
+
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`
+  }
+
+  return 'https://portfolio-nileshkrishesh.vercel.app'
 }
