@@ -164,8 +164,8 @@ export const personalInfo: PersonalInfo = {
   heroSummary:
     'B.Tech Computer Science (Robotics & AI) student at Lovely Professional University and Research Intern at CAIR, IIT Mandi, building embedded IoT hardware and applied machine learning systems across healthcare, education, and risk analytics.',
   bio: [
-    'I am a B.Tech student in Computer Science Engineering (Robotics and AI) at Lovely Professional University (8.92 CGPA) and a Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), IIT Mandi.',
-    'My work sits at the boundary between physical hardware and statistical intelligence: from ESP32-based embedded sensor systems for elderly care and real-time lecture transcription to risk and attrition modeling developed during the Global Consumer Intelligence program at Matsuo Laboratory, University of Tokyo.',
+    'I am a B.Tech student in Computer Science Engineering (Robotics and AI) at Lovely Professional University (9.06 CGPA) and a Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), IIT Mandi.',
+    'My work sits at the boundary between physical hardware and statistical intelligence: from ESP32-based embedded sensor systems for elderly care and real-time lecture transcription to underwater robot path planning in Python and risk modeling developed during the Global Consumer Intelligence program at Matsuo Laboratory, University of Tokyo.',
   ],
   location: 'Punjab, India',
   email: 'nileshkrishesh@gmail.com',
@@ -190,8 +190,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     name: 'LeetCode',
-    url: 'https://leetcode.com/u/mGNIpvHoqw',
-    handle: 'mGNIpvHoqw',
+    url: 'https://leetcode.com/u/Nileshkrishesh/',
+    handle: 'Nileshkrishesh',
     icon: 'Code2',
   },
   {
@@ -229,7 +229,7 @@ export const aboutHighlights: AboutHighlight[] = [
   },
   {
     label: 'Academic Standing',
-    value: '8.92 / 10.0 CGPA',
+    value: '9.06 / 10.0 CGPA',
     detail: 'B.Tech CSE (Robotics & AI), Lovely Professional University',
   },
 ]
@@ -283,6 +283,9 @@ export const skills: Skill[] = [
   // Tools
   { name: 'Git/GitHub', category: 'Tools' },
   { name: 'MATLAB', category: 'Tools' },
+  { name: 'Autodesk Fusion', category: 'Tools' },
+  { name: 'AutoCAD', category: 'Tools' },
+  { name: 'PTC Creo', category: 'Tools' },
 ]
 
 export const projects: Project[] = [
@@ -373,19 +376,20 @@ export const experiences: Experience[] = [
     location: 'IIT Mandi, Himachal Pradesh',
     startDate: 'August 2026',
     endDate: 'December 2026',
-    focus: 'Artificial Intelligence & Robotics Systems Research',
+    focus: 'Path & Trajectory Planning for Underwater Robots',
     description:
-      'Selected for the 4-month Research Internship Programme at CAIR, IIT Mandi, contributing to research projects at the intersection of artificial intelligence and robotics.',
-    supervision: 'Supervised by Dr. Jagadeesh Kadiyam · Mentored by Lakshyajit Behera',
+      'Research Intern at CAIR, IIT Mandi working on path and trajectory planning for underwater robots, including Python simulation of A* path planning.',
+    supervision: 'Supervisor: Dr. Jagadeesh Kadiyam · Mentor: Lakshyajit Behera',
     achievements: [
-      'Selected for the competitive 4-month Research Internship Programme at CAIR, IIT Mandi',
-      'Conducting research under the supervision of Dr. Jagadeesh Kadiyam and mentorship of Lakshyajit Behera',
-      'Contributing to applied research projects bridging machine learning algorithms and robotic systems',
+      'Working on path and trajectory planning for underwater robots',
+      'Implemented A* path planning in Python and tested in simulation',
+      'Conducting research under Supervisor Dr. Jagadeesh Kadiyam and Mentor Lakshyajit Behera',
     ],
     outcomes: [
-      'Verified research internship appointment (Aug–Dec 2026)',
+      'A* path planning implemented and validated in Python simulation',
+      'Research internship appointment (Aug–Dec 2026)',
     ],
-    tags: ['AI Research', 'Robotics', 'Machine Learning', 'IIT Mandi'],
+    tags: ['Underwater Robotics', 'Path Planning', 'A* Algorithm', 'Python', 'IIT Mandi'],
     offerLetterUrl:
       'https://drive.google.com/file/d/1a9TRbe1aksk89N7fZ_yIYogjE57Sx3U7/view?usp=drive_link',
   },
@@ -400,7 +404,7 @@ export const education: Education[] = [
     location: 'Punjab, India',
     startDate: 'May 2025',
     endDate: '2029',
-    gpa: '8.92 / 10.0 CGPA',
+    gpa: '9.06 / 10.0 CGPA',
     achievements: [
       'Specialization in Robotics and Artificial Intelligence',
       'Focus on Machine Learning, Embedded Systems, and IoT',
@@ -467,10 +471,10 @@ export const achievements: Achievement[] = [
     id: 'gci-rank285',
     title: 'Rank 285 Worldwide – Global Consumer Intelligence Competition',
     description:
-      'Secured global rank 285 in the Global Consumer Intelligence Competition hosted by Matsuo Laboratory, University of Tokyo.',
+      'Secured global rank 285 among 2,500 participants in the Global Consumer Intelligence Competition hosted by Matsuo Laboratory, University of Tokyo.',
     date: '2025',
     category: 'Competition',
-    metric: 'Global #285',
+    metric: '285 / 2,500',
   },
   {
     id: 'quantum-computing-iitg',
@@ -635,8 +639,8 @@ export const competitiveProgramming: CompetitiveProgramming[] = [
   {
     id: 'leetcode',
     platform: 'LeetCode',
-    username: 'mGNIpvHoqw',
-    profileUrl: 'https://leetcode.com/u/mGNIpvHoqw',
+    username: 'Nileshkrishesh',
+    profileUrl: 'https://leetcode.com/u/Nileshkrishesh/',
     achievements: [
       'Practicing Data Structures & Algorithms in C++',
       'Active problem solver',
