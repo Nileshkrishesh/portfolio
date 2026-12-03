@@ -26,7 +26,6 @@ export function HeroSchematic() {
   const [poseIndex, setPoseIndex] = useState(1)
   const active = POSES[poseIndex]
 
-  // Compute 3-DOF planar arm kinematics in SVG coordinates (base at x=56, y=124)
   const base = { x: 56, y: 124 }
   const l1 = 56
   const l2 = 46
@@ -49,14 +48,13 @@ export function HeroSchematic() {
     y: j2.y + l3 * Math.sin(a3),
   }
 
-  // Normalized coordinates relative to base (in mm-equivalent display units)
   const normX = Math.round((ee.x - base.x) * 2.2)
   const normY = Math.round((base.y - ee.y) * 2.2)
 
   return (
-    <div className="border border-rule bg-paper-elevated p-3.5 sm:p-4">
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-rule">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle whitespace-nowrap">
+    <div className="border border-border bg-surface-2 p-3.5 sm:p-4">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-border">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle whitespace-nowrap">
           3-DOF KINEMATIC
         </span>
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent whitespace-nowrap">
@@ -69,107 +67,153 @@ export function HeroSchematic() {
           {/* Vector Kinematic Frame */}
           <svg
             viewBox="0 0 230 146"
-            className="w-full h-auto border border-rule/80 bg-paper"
+            className="w-full h-auto border border-border bg-bg"
             role="img"
             aria-label={`Interactive 3-DOF robotic manipulator kinematic diagram in ${active.label} state`}
           >
-          {/* Subtle coordinate grid */}
-          <defs>
-            <pattern id="hero-draft-grid" width="18" height="18" patternUnits="userSpaceOnUse">
-              <path
-                d="M 18 0 L 0 0 0 18"
+            <defs>
+              <pattern id="hero-draft-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                <path
+                  d="M 18 0 L 0 0 0 18"
+                  fill="none"
+                  stroke="var(--border)"
+                  strokeWidth="0.6"
+                  strokeOpacity="0.65"
+                />
+              </pattern>
+            </defs>
+            <rect width="230" height="146" fill="url(#hero-draft-grid)" />
+
+            {/* Reference axes */}
+            <line
+              x1="20"
+              y1="124"
+              x2="212"
+              y2="124"
+              stroke="var(--border-strong)"
+              strokeWidth="0.9"
+              strokeDasharray="3 3"
+            />
+            <line
+              x1="56"
+              y1="18"
+              x2="56"
+              y2="136"
+              stroke="var(--border-strong)"
+              strokeWidth="0.9"
+              strokeDasharray="3 3"
+            />
+
+            {/* Reach arc */}
+            <circle
+              cx={base.x}
+              cy={base.y}
+              r="96"
+              fill="none"
+              stroke="var(--border)"
+              strokeWidth="0.9"
+              strokeDasharray="2 4"
+            />
+
+            {/* Base mount */}
+            <rect x="42" y="124" width="28" height="8" fill="var(--text)" />
+            <line x1="34" y1="132" x2="78" y2="132" stroke="var(--text)" strokeWidth="1.2" />
+
+            {/* Links */}
+            <line
+              x1={base.x}
+              y1={base.y}
+              x2={j1.x}
+              y2={j1.y}
+              stroke="var(--text)"
+              strokeWidth="2.4"
+              className="transition-all duration-300"
+            />
+            <line
+              x1={j1.x}
+              y1={j1.y}
+              x2={j2.x}
+              y2={j2.y}
+              stroke="var(--text)"
+              strokeWidth="2"
+              className="transition-all duration-300"
+            />
+            <line
+              x1={j2.x}
+              y1={j2.y}
+              x2={ee.x}
+              y2={ee.y}
+              stroke="var(--accent)"
+              strokeWidth="1.8"
+              className="transition-all duration-300"
+            />
+
+            {/* Joints */}
+            <circle
+              cx={base.x}
+              cy={base.y}
+              r="4"
+              fill="var(--surface-2)"
+              stroke="var(--text)"
+              strokeWidth="1.6"
+            />
+            <circle
+              cx={j1.x}
+              cy={j1.y}
+              r="3.6"
+              fill="var(--surface-2)"
+              stroke="var(--text)"
+              strokeWidth="1.5"
+              className="transition-all duration-300"
+            />
+            <circle
+              cx={j2.x}
+              cy={j2.y}
+              r="3.2"
+              fill="var(--surface-2)"
+              stroke="var(--text)"
+              strokeWidth="1.5"
+              className="transition-all duration-300"
+            />
+
+            {/* End effector & crosshair */}
+            <g className="transition-all duration-300">
+              <circle cx={ee.x} cy={ee.y} r="4.5" fill="var(--accent)" />
+              <circle
+                cx={ee.x}
+                cy={ee.y}
+                r="9"
                 fill="none"
-                stroke="#D6D0C4"
-                strokeWidth="0.6"
-                strokeOpacity="0.65"
+                stroke="var(--accent)"
+                strokeWidth="0.9"
+                strokeDasharray="2 2"
               />
-            </pattern>
-          </defs>
-          <rect width="230" height="146" fill="url(#hero-draft-grid)" />
+            </g>
 
-          {/* Reference axes */}
-          <line x1="20" y1="124" x2="212" y2="124" stroke="#B5AEA0" strokeWidth="0.9" strokeDasharray="3 3" />
-          <line x1="56" y1="18" x2="56" y2="136" stroke="#B5AEA0" strokeWidth="0.9" strokeDasharray="3 3" />
-
-          {/* Reach arc */}
-          <circle
-            cx={base.x}
-            cy={base.y}
-            r="96"
-            fill="none"
-            stroke="#D6D0C4"
-            strokeWidth="0.9"
-            strokeDasharray="2 4"
-          />
-
-          {/* Base mount */}
-          <rect x="42" y="124" width="28" height="8" fill="#141413" />
-          <line x1="34" y1="132" x2="78" y2="132" stroke="#141413" strokeWidth="1.2" />
-
-          {/* Links */}
-          <line
-            x1={base.x}
-            y1={base.y}
-            x2={j1.x}
-            y2={j1.y}
-            stroke="#141413"
-            strokeWidth="2.4"
-            className="transition-all duration-300"
-          />
-          <line
-            x1={j1.x}
-            y1={j1.y}
-            x2={j2.x}
-            y2={j2.y}
-            stroke="#141413"
-            strokeWidth="2"
-            className="transition-all duration-300"
-          />
-          <line
-            x1={j2.x}
-            y1={j2.y}
-            x2={ee.x}
-            y2={ee.y}
-            stroke="#C2410C"
-            strokeWidth="1.8"
-            className="transition-all duration-300"
-          />
-
-          {/* Joints */}
-          <circle cx={base.x} cy={base.y} r="4" fill="#FAF9F5" stroke="#141413" strokeWidth="1.6" />
-          <circle cx={j1.x} cy={j1.y} r="3.6" fill="#FAF9F5" stroke="#141413" strokeWidth="1.5" className="transition-all duration-300" />
-          <circle cx={j2.x} cy={j2.y} r="3.2" fill="#FAF9F5" stroke="#141413" strokeWidth="1.5" className="transition-all duration-300" />
-
-          {/* End effector & crosshair */}
-          <g className="transition-all duration-300">
-            <circle cx={ee.x} cy={ee.y} r="4.5" fill="#C2410C" />
-            <circle cx={ee.x} cy={ee.y} r="9" fill="none" stroke="#C2410C" strokeWidth="0.9" strokeDasharray="2 2" />
-          </g>
-
-          {/* Coordinate readout label */}
-          <text
-            x="148"
-            y="22"
-            fontFamily="var(--font-mono), monospace"
-            fontSize="8.5"
-            fill="#4E4A44"
-          >
-            {`EE(${normX}, ${normY})`}
-          </text>
-        </svg>
+            {/* Coordinate readout label */}
+            <text
+              x="148"
+              y="22"
+              fontFamily="var(--font-mono), monospace"
+              fontSize="8.5"
+              fill="var(--text-muted)"
+            >
+              {`EE(${normX}, ${normY})`}
+            </text>
+          </svg>
 
           {/* Joint Angle Readouts */}
           <div className="grid grid-cols-3 sm:grid-cols-1 gap-1.5 font-mono text-[11px]">
-            <div className="border border-rule bg-paper px-2.5 py-1.5 flex items-center justify-between gap-2">
-              <span className="text-[10px] text-ink-subtle">θ₁</span>
-              <span className="text-ink font-medium">{active.theta1}°</span>
+            <div className="border border-border bg-bg px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <span className="text-[10px] text-subtle">θ₁</span>
+              <span className="text-text font-medium">{active.theta1}°</span>
             </div>
-            <div className="border border-rule bg-paper px-2.5 py-1.5 flex items-center justify-between gap-2">
-              <span className="text-[10px] text-ink-subtle">θ₂</span>
-              <span className="text-ink font-medium">{active.theta2}°</span>
+            <div className="border border-border bg-bg px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <span className="text-[10px] text-subtle">θ₂</span>
+              <span className="text-text font-medium">{active.theta2}°</span>
             </div>
-            <div className="border border-rule bg-paper px-2.5 py-1.5 flex items-center justify-between gap-2">
-              <span className="text-[10px] text-ink-subtle">θ₃</span>
+            <div className="border border-border bg-bg px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <span className="text-[10px] text-subtle">θ₃</span>
               <span className="text-accent font-medium">{active.theta3}°</span>
             </div>
           </div>
@@ -185,8 +229,8 @@ export function HeroSchematic() {
               className={cn(
                 'py-2 px-2 font-mono text-[10px] tracking-[0.1em] border transition-colors min-h-[36px] whitespace-nowrap',
                 poseIndex === idx
-                  ? 'bg-ink text-paper border-ink'
-                  : 'bg-paper text-ink-muted border-rule hover:border-ink hover:text-ink'
+                  ? 'bg-text text-bg border-text'
+                  : 'bg-bg text-muted border-border hover:border-text hover:text-text'
               )}
             >
               {pose.label}

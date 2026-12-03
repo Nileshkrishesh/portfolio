@@ -22,7 +22,7 @@ export function Experience({
   return (
     <section
       id="experience"
-      className="py-16 md:py-24 bg-paper-alt/45 border-b border-rule"
+      className="py-16 md:py-24 bg-surface/45 border-b border-border"
     >
       <div className="container-editorial">
         <SectionHeading
@@ -32,7 +32,7 @@ export function Experience({
         />
 
         {experiences && experiences.length > 0 && (
-          <div className="mt-10 md:mt-12 border border-rule bg-paper divide-y divide-rule">
+          <div className="mt-10 md:mt-12 border border-border bg-bg divide-y divide-border">
             {experiences.map((exp, idx) => {
               const current = isCurrentRole(exp.endDate)
 
@@ -41,7 +41,7 @@ export function Experience({
                   <article className="p-6 sm:p-8 lg:p-10">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                       {/* Left Column: Duration, Location, Status */}
-                      <div className="lg:col-span-4 space-y-4 lg:border-r lg:border-rule lg:pr-8">
+                      <div className="lg:col-span-4 space-y-4 lg:border-r lg:border-border lg:pr-8">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
                             {exp.shortOrg}
@@ -54,19 +54,19 @@ export function Experience({
                         </div>
 
                         <div className="space-y-1 text-sm">
-                          <p className="font-mono text-ink">
+                          <p className="font-mono text-text">
                             {formatDate(exp.startDate)} —{' '}
                             {exp.endDate ? formatDate(exp.endDate) : 'Present'}
                           </p>
-                          <p className="text-ink-muted">{exp.location}</p>
+                          <p className="text-muted">{exp.location}</p>
                         </div>
 
                         {exp.supervision && (
-                          <div className="pt-3 border-t border-rule">
-                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle mb-1">
+                          <div className="pt-3 border-t border-border">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle mb-1">
                               Supervision &amp; Mentorship
                             </p>
-                            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                            <p className="text-xs sm:text-sm text-muted leading-relaxed">
                               {exp.supervision}
                             </p>
                           </div>
@@ -78,7 +78,7 @@ export function Experience({
                               href={exp.offerLetterUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-rule-strong bg-paper-elevated font-mono text-[11px] uppercase tracking-[0.12em] text-ink hover:border-ink hover:text-accent transition-colors"
+                              className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-border-strong bg-surface-2 font-mono text-[11px] uppercase tracking-[0.12em] text-text hover:border-text hover:text-accent transition-colors"
                             >
                               <ExternalLink size={13} aria-hidden="true" />
                               <span>Appointment Letter</span>
@@ -90,28 +90,28 @@ export function Experience({
                       {/* Right Column: Role, Focus, Contributions, Outcomes */}
                       <div className="lg:col-span-8 space-y-6">
                         <div className="space-y-1.5">
-                          <h3 className="font-display text-2xl sm:text-3xl font-medium text-ink leading-tight">
+                          <h3 className="font-display text-2xl sm:text-3xl font-medium text-text leading-tight">
                             {exp.position}
                           </h3>
-                          <p className="text-base sm:text-lg text-ink-muted font-medium">
+                          <p className="text-base sm:text-lg text-muted font-medium">
                             {exp.company}
                           </p>
-                          <p className="font-mono text-xs text-ink-subtle pt-1">
+                          <p className="font-mono text-xs text-subtle pt-1">
                             Focus: {exp.focus}
                           </p>
                         </div>
 
-                        <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                        <p className="text-sm sm:text-base text-muted leading-relaxed">
                           {exp.description}
                         </p>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-rule">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-border">
                           {exp.achievements && exp.achievements.length > 0 && (
                             <div className="space-y-2.5">
-                              <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+                              <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
                                 Contributions &amp; Scope
                               </h4>
-                              <ul className="space-y-2 text-sm text-ink-muted">
+                              <ul className="space-y-2 text-sm text-muted">
                                 {exp.achievements.map((item, i) => (
                                   <li key={i} className="flex items-start gap-2.5">
                                     <span className="font-mono text-xs text-accent mt-0.5">
@@ -126,13 +126,13 @@ export function Experience({
 
                           {exp.outcomes && exp.outcomes.length > 0 && (
                             <div className="space-y-2.5">
-                              <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+                              <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
                                 Outcomes &amp; Record
                               </h4>
-                              <ul className="space-y-2 text-sm text-ink-muted">
+                              <ul className="space-y-2 text-sm text-muted">
                                 {exp.outcomes.map((outcome, i) => (
                                   <li key={i} className="flex items-start gap-2.5">
-                                    <span className="font-mono text-xs text-ink mt-0.5">
+                                    <span className="font-mono text-xs text-text mt-0.5">
                                       +
                                     </span>
                                     <span>{outcome}</span>
@@ -151,7 +151,7 @@ export function Experience({
                             {exp.tags.map((tag) => (
                               <li
                                 key={tag}
-                                className="px-2.5 py-1 border border-rule bg-paper-elevated font-mono text-[11px] text-ink-muted"
+                                className="px-2.5 py-1 border border-border bg-surface-2 font-mono text-[11px] text-muted"
                               >
                                 {tag}
                               </li>
@@ -167,25 +167,25 @@ export function Experience({
           </div>
         )}
 
-        {/* Publications / Papers (renders automatically when entries exist) */}
+        {/* Publications / Papers */}
         {research.length > 0 && (
           <div className="mt-12 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-ink-subtle">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">
               Publications &amp; Technical Reports
             </h3>
-            <div className="border border-rule bg-paper divide-y divide-rule">
+            <div className="border border-border bg-bg divide-y divide-border">
               {research.map((paper) => (
                 <article key={paper.id} className="p-6 sm:p-8 space-y-3">
-                  <div className="flex items-center gap-2 font-mono text-xs text-ink-subtle">
+                  <div className="flex items-center gap-2 font-mono text-xs text-subtle">
                     <FileText size={14} className="text-accent" aria-hidden="true" />
                     <span>{formatDate(paper.date)}</span>
                     {paper.publication && <span>· {paper.publication}</span>}
                   </div>
-                  <h4 className="font-display text-xl sm:text-2xl font-medium text-ink">
+                  <h4 className="font-display text-xl sm:text-2xl font-medium text-text">
                     {paper.title}
                   </h4>
-                  <p className="text-sm text-ink-muted">{paper.authors.join(', ')}</p>
-                  <p className="text-sm text-ink-muted leading-relaxed">
+                  <p className="text-sm text-muted">{paper.authors.join(', ')}</p>
+                  <p className="text-sm text-muted leading-relaxed">
                     {paper.abstract}
                   </p>
                   {paper.paperUrl && (

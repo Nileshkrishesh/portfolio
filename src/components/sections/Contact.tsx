@@ -34,7 +34,6 @@ export function Contact({
       setCopied(true)
       setTimeout(() => setCopied(false), 2200)
     } catch {
-      // Fallback for restricted clipboard contexts
       const textarea = document.createElement('textarea')
       textarea.value = email
       textarea.setAttribute('readonly', '')
@@ -56,7 +55,7 @@ export function Contact({
   return (
     <section
       id="contact"
-      className="py-16 md:py-24 bg-paper-alt/45"
+      className="py-16 md:py-24 bg-surface/45"
     >
       <div className="container-editorial">
         <SectionHeading
@@ -66,7 +65,7 @@ export function Contact({
         />
 
         <Reveal className="mt-10 md:mt-12">
-          <div className="relative border border-rule bg-paper p-6 sm:p-10 lg:p-12">
+          <div className="relative border border-border bg-bg p-6 sm:p-10 lg:p-12">
             <CrosshairMark className="absolute -top-[7px] -left-[7px]" />
             <CrosshairMark className="absolute -top-[7px] -right-[7px]" />
             <CrosshairMark className="absolute -bottom-[7px] -left-[7px]" />
@@ -77,10 +76,10 @@ export function Contact({
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
                   {contactInfo.availability}
                 </p>
-                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-text leading-[1.15]">
                   {contactInfo.title}
                 </h3>
-                <p className="text-base text-ink-muted leading-relaxed max-w-2xl">
+                <p className="text-base text-muted leading-relaxed max-w-2xl">
                   {contactInfo.subtitle}
                 </p>
 
@@ -88,7 +87,7 @@ export function Contact({
                 <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <a
                     href={`mailto:${email}`}
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] bg-ink text-paper font-mono text-xs tracking-[0.06em] hover:bg-accent transition-colors"
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] bg-text text-bg font-mono text-xs tracking-[0.06em] hover:bg-accent hover:text-accent-foreground transition-colors"
                   >
                     <Mail size={15} aria-hidden="true" />
                     <span>{email}</span>
@@ -97,7 +96,7 @@ export function Contact({
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[44px] border border-rule-strong bg-paper-elevated font-mono text-xs uppercase tracking-[0.12em] text-ink hover:border-ink transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[44px] border border-border-strong bg-surface-2 font-mono text-xs uppercase tracking-[0.12em] text-text hover:border-text transition-colors"
                   >
                     {copied ? (
                       <>
@@ -119,39 +118,39 @@ export function Contact({
               </div>
 
               {/* Right Channel Ledger */}
-              <div className="lg:col-span-5 border border-rule bg-paper-elevated divide-y divide-rule">
-                <div className="px-5 py-3 bg-paper-alt/70 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+              <div className="lg:col-span-5 border border-border bg-surface-2 divide-y divide-border">
+                <div className="px-5 py-3 bg-surface/70 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
                   Direct Links &amp; Dossier
                 </div>
 
                 <a
                   href={resumePath}
                   download
-                  className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-ink hover:bg-paper transition-colors group"
+                  className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-text hover:bg-bg transition-colors group"
                 >
                   <span className="font-medium">Download Curriculum Vitae (PDF)</span>
                   <Download
                     size={15}
                     aria-hidden="true"
-                    className="text-ink-subtle group-hover:text-accent transition-colors"
+                    className="text-subtle group-hover:text-accent transition-colors"
                   />
                 </a>
 
                 {phone && (
                   <a
                     href={`tel:${phone.replace(/[^+\d]/g, '')}`}
-                    className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-ink hover:bg-paper transition-colors group"
+                    className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-text hover:bg-bg transition-colors group"
                   >
                     <div>
                       <span className="font-medium block">Mobile</span>
-                      <span className="font-mono text-xs text-ink-subtle">
+                      <span className="font-mono text-xs text-subtle">
                         {phone}
                       </span>
                     </div>
                     <Phone
                       size={14}
                       aria-hidden="true"
-                      className="text-ink-subtle group-hover:text-accent transition-colors"
+                      className="text-subtle group-hover:text-accent transition-colors"
                     />
                   </a>
                 )}
@@ -162,12 +161,12 @@ export function Contact({
                     href={channel.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-ink hover:bg-paper transition-colors group"
+                    className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-text hover:bg-bg transition-colors group"
                   >
                     <div>
                       <span className="font-medium block">{channel.name}</span>
                       {channel.handle && (
-                        <span className="font-mono text-xs text-ink-subtle">
+                        <span className="font-mono text-xs text-subtle">
                           {channel.handle}
                         </span>
                       )}
@@ -175,7 +174,7 @@ export function Contact({
                     <ExternalLink
                       size={14}
                       aria-hidden="true"
-                      className="text-ink-subtle group-hover:text-accent transition-colors"
+                      className="text-subtle group-hover:text-accent transition-colors"
                     />
                   </a>
                 ))}

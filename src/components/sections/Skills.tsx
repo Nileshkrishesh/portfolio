@@ -23,7 +23,7 @@ export function Skills({
     .filter((group) => group.items.length > 0)
 
   return (
-    <section id="skills" className="py-16 md:py-24 border-b border-rule">
+    <section id="skills" className="py-16 md:py-24 border-b border-border">
       <div className="container-editorial">
         <SectionHeading
           index={sectionNumber}
@@ -32,7 +32,7 @@ export function Skills({
         />
 
         <Reveal className="mt-10 md:mt-12">
-          <div className="border border-rule bg-paper-elevated divide-y divide-rule">
+          <div className="border border-border bg-surface-2 divide-y divide-border">
             {grouped.map((group, idx) => (
               <div
                 key={group.category}
@@ -42,7 +42,7 @@ export function Skills({
                   <span className="font-mono text-xs text-accent">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="font-display text-xl font-medium text-ink">
+                  <h3 className="font-display text-xl font-medium text-text">
                     {group.category}
                   </h3>
                 </div>
@@ -52,7 +52,7 @@ export function Skills({
                     {group.items.map((skill) => (
                       <li
                         key={`${group.category}-${skill.name}`}
-                        className="px-3 py-1.5 border border-rule bg-paper font-mono text-xs text-ink"
+                        className="px-3 py-1.5 border border-border bg-bg font-mono text-xs text-text"
                       >
                         {skill.name}
                       </li>

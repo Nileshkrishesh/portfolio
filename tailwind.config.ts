@@ -9,24 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: {
-          DEFAULT: 'var(--color-bg)',
-          alt: 'var(--color-surface)',
-          elevated: 'var(--color-surface-elevated)',
-        },
-        ink: {
-          DEFAULT: 'var(--color-ink)',
-          muted: 'var(--color-ink-muted)',
-          subtle: 'var(--color-ink-subtle)',
-        },
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        'surface-2': 'var(--surface-2)',
+        text: 'var(--text)',
+        muted: 'var(--text-muted)',
+        subtle: 'var(--text-subtle)',
         accent: {
-          DEFAULT: 'var(--color-accent)',
-          hover: 'var(--color-accent-hover)',
-          tint: 'var(--color-accent-tint)',
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-hover)',
+          tint: 'var(--accent-tint)',
+          foreground: 'var(--accent-foreground)',
         },
-        rule: {
-          DEFAULT: 'var(--color-border)',
-          strong: 'var(--color-border-strong)',
+        border: {
+          DEFAULT: 'var(--border)',
+          strong: 'var(--border-strong)',
         },
       },
       fontFamily: {

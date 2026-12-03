@@ -34,10 +34,10 @@ export function Hero({
   return (
     <section
       id="hero"
-      className="relative pt-24 pb-16 md:pt-28 md:pb-24 lg:pt-32 lg:pb-24 drafting-grid border-b border-rule"
+      className="relative pt-24 pb-16 md:pt-28 md:pb-24 lg:pt-32 lg:pb-24 drafting-grid border-b border-border"
     >
       <div className="container-editorial">
-        <div className="relative border border-rule bg-paper p-5 sm:p-8 lg:p-12">
+        <div className="relative border border-border bg-bg p-5 sm:p-8 lg:p-12">
           {/* Drafting Corner Crosshairs */}
           <CrosshairMark className="absolute -top-[7px] -left-[7px]" />
           <CrosshairMark className="absolute -top-[7px] -right-[7px]" />
@@ -45,24 +45,24 @@ export function Hero({
           <CrosshairMark className="absolute -bottom-[7px] -right-[7px]" />
 
           {/* Top Metadata Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-rule">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-border">
             {personalInfo.openToOpportunities ? (
               <div className="inline-flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
                   className="inline-block w-2 h-2 bg-accent"
                 />
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-text">
                   {personalInfo.availabilityLabel}
                 </span>
               </div>
             ) : (
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
                 PORTFOLIO // {personalInfo.monogram}
               </span>
             )}
 
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
               {personalInfo.location} · B.TECH CSE (ROBOTICS &amp; AI)
             </span>
           </div>
@@ -87,7 +87,7 @@ export function Hero({
                 initial={{ opacity: 1, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-medium tracking-tight text-ink leading-[1.03]"
+                className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-medium tracking-tight text-text leading-[1.03]"
               >
                 {personalInfo.name}
               </m.h1>
@@ -96,7 +96,7 @@ export function Hero({
                 initial={{ opacity: 1, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: 0.04, ease: EDITORIAL_EASE }}
-                className="text-base sm:text-lg lg:text-xl text-ink-muted leading-relaxed max-w-2xl"
+                className="text-base sm:text-lg lg:text-xl text-muted leading-relaxed max-w-2xl"
               >
                 {personalInfo.heroSummary}
               </m.p>
@@ -108,7 +108,7 @@ export function Hero({
               >
                 <Link
                   href="#projects"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] bg-ink text-paper font-mono text-xs uppercase tracking-[0.14em] hover:bg-accent transition-colors duration-200 group"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] bg-text text-bg font-mono text-xs uppercase tracking-[0.14em] hover:bg-accent hover:text-accent-foreground transition-colors duration-200 group"
                 >
                   <span>Explore Projects</span>
                   <ArrowRight
@@ -121,7 +121,7 @@ export function Hero({
                 <a
                   href={resumePath}
                   download
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] border border-rule-strong bg-paper-elevated text-ink font-mono text-xs uppercase tracking-[0.14em] hover:border-ink hover:bg-paper-alt transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] border border-border-strong bg-surface-2 text-text font-mono text-xs uppercase tracking-[0.14em] hover:border-text hover:bg-surface transition-colors duration-200"
                 >
                   <Download size={15} aria-hidden="true" />
                   <span>Download Resume</span>
@@ -131,7 +131,7 @@ export function Hero({
               {/* Direct Links & Academic Affiliation */}
               <m.div
                 variants={fadeUpVariant}
-                className="pt-6 border-t border-rule flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4"
+                className="pt-6 border-t border-border flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4"
               >
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   {github && (
@@ -139,7 +139,7 @@ export function Hero({
                       href={github.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-rule bg-paper-elevated text-xs font-mono text-ink hover:border-ink hover:text-accent transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-border bg-surface-2 text-xs font-mono text-text hover:border-text hover:text-accent transition-colors whitespace-nowrap"
                     >
                       <Github size={14} aria-hidden="true" />
                       <span>GitHub</span>
@@ -150,7 +150,7 @@ export function Hero({
                       href={linkedin.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-rule bg-paper-elevated text-xs font-mono text-ink hover:border-ink hover:text-accent transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-border bg-surface-2 text-xs font-mono text-text hover:border-text hover:text-accent transition-colors whitespace-nowrap"
                     >
                       <Linkedin size={14} aria-hidden="true" />
                       <span>LinkedIn</span>
@@ -159,8 +159,8 @@ export function Hero({
                 </div>
 
                 {degree && university && (
-                  <div className="text-xs font-mono text-ink-subtle leading-relaxed xl:text-right">
-                    <span className="text-ink block">{university}</span>
+                  <div className="text-xs font-mono text-subtle leading-relaxed xl:text-right">
+                    <span className="text-text block">{university}</span>
                     <span>{degree}</span>
                   </div>
                 )}
@@ -170,18 +170,18 @@ export function Hero({
             {/* Right Plate: Portrait + Kinematic Schematic */}
             <div className="lg:col-span-5 space-y-4">
               {personalInfo.image && (
-                <div className="border border-rule bg-paper-elevated p-3">
-                  <div className="relative aspect-[4/4.3] sm:aspect-[4/4.2] w-full overflow-hidden border border-rule bg-paper-alt">
+                <div className="border border-border bg-surface-2 p-3">
+                  <div className="relative aspect-[4/4.3] sm:aspect-[4/4.2] w-full overflow-hidden border border-border bg-surface">
                     <Image
                       src={personalInfo.image}
                       alt={`Portrait of ${personalInfo.name}, Robotics and AI Engineering student`}
                       fill
                       priority
                       sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 440px"
-                      className="object-cover object-top"
+                      className="object-cover object-top theme-media"
                     />
                   </div>
-                  <div className="pt-2.5 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle whitespace-nowrap">
+                  <div className="pt-2.5 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-subtle whitespace-nowrap">
                     <span>FIG. 00 // PORTRAIT</span>
                     <span>LPU · CAIR IIT MANDI</span>
                   </div>

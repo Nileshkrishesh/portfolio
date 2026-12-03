@@ -30,7 +30,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
   return (
     <section
       id="projects"
-      className="py-16 md:py-24 bg-paper-alt/45 border-b border-rule"
+      className="py-16 md:py-24 bg-surface/45 border-b border-border"
     >
       <div className="container-editorial">
         <SectionHeading
@@ -47,30 +47,30 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
 
             return (
               <Reveal key={project.id} delay={idx * 0.06}>
-                <article className="border border-rule bg-paper group">
+                <article className="border border-border bg-bg group">
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     {/* Visual Plate (Real screenshot if provided, otherwise technical schematic) */}
                     <div
                       className={cn(
-                        'lg:col-span-6 border-b lg:border-b-0 border-rule bg-paper-elevated p-4 sm:p-6 flex flex-col justify-between',
+                        'lg:col-span-6 border-b lg:border-b-0 border-border bg-surface-2 p-4 sm:p-6 flex flex-col justify-between',
                         flipLayout
                           ? 'lg:order-2 lg:border-l'
                           : 'lg:border-r'
                       )}
                     >
-                      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-rule font-mono text-[11px] uppercase tracking-[0.15em] text-ink-subtle">
+                      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-border font-mono text-[11px] uppercase tracking-[0.15em] text-subtle">
                         <span>{`${project.code} // SYSTEM PLATE`}</span>
                         <span>{project.year}</span>
                       </div>
 
-                      <div className="relative aspect-[16/10] w-full overflow-hidden border border-rule bg-paper">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-bg">
                         {project.image ? (
                           <Image
                             src={project.image}
                             alt={`${project.title} preview`}
                             fill
                             sizes="(max-width: 1024px) 100vw, 560px"
-                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                            className="object-cover theme-media transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                           />
                         ) : (
                           <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.015]">
@@ -82,7 +82,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                         )}
                       </div>
 
-                      <div className="pt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-ink-subtle">
+                      <div className="pt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-subtle">
                         <span>{project.context}</span>
                         <span className="text-accent">{project.category}</span>
                       </div>
@@ -100,29 +100,29 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                           <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
                             {project.code} · {project.category}
                           </p>
-                          <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-ink leading-[1.15]">
+                          <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-text leading-[1.15]">
                             {project.title}
                           </h3>
                         </div>
 
-                        <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+                        <p className="text-sm sm:text-base text-muted leading-relaxed">
                           {project.description}
                         </p>
 
-                        <dl className="space-y-3 pt-2 border-t border-rule text-sm">
+                        <dl className="space-y-3 pt-2 border-t border-border text-sm">
                           <div>
-                            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+                            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
                               Problem
                             </dt>
-                            <dd className="mt-1 text-ink-muted leading-relaxed">
+                            <dd className="mt-1 text-muted leading-relaxed">
                               {project.problem}
                             </dd>
                           </div>
                           <div>
-                            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+                            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
                               My Contribution
                             </dt>
-                            <dd className="mt-1 text-ink-muted leading-relaxed">
+                            <dd className="mt-1 text-muted leading-relaxed">
                               {project.contribution}
                             </dd>
                           </div>
@@ -135,7 +135,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                             onClick={() => toggleExpand(project.id)}
                             aria-expanded={isExpanded}
                             aria-controls={`impl-${project.id}`}
-                            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-accent transition-colors py-1.5 min-h-[36px]"
+                            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-text hover:text-accent transition-colors py-1.5 min-h-[36px]"
                           >
                             <span>
                               {isExpanded
@@ -160,9 +160,9 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -6 }}
                                 transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                                className="mt-2 border-l-2 border-accent bg-paper-elevated px-4 py-3 text-sm text-ink-muted leading-relaxed"
+                                className="mt-2 border-l-2 border-accent bg-surface-2 px-4 py-3 text-sm text-muted leading-relaxed"
                               >
-                                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle mb-1">
+                                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-subtle mb-1">
                                   Key Technical Implementation
                                 </p>
                                 <p>{project.implementation}</p>
@@ -173,12 +173,12 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                       </div>
 
                       {/* Stack + Links */}
-                      <div className="space-y-4 pt-4 border-t border-rule">
+                      <div className="space-y-4 pt-4 border-t border-border">
                         <ul className="flex flex-wrap gap-1.5" aria-label="Technology stack">
                           {project.tags.map((tag) => (
                             <li
                               key={tag}
-                              className="px-2.5 py-1 border border-rule bg-paper-elevated font-mono text-[11px] text-ink-muted"
+                              className="px-2.5 py-1 border border-border bg-surface-2 font-mono text-[11px] text-muted"
                             >
                               {tag}
                             </li>
@@ -192,7 +192,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                                 href={project.githubUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] border border-ink bg-ink text-paper font-mono text-xs uppercase tracking-[0.12em] hover:bg-accent hover:border-accent transition-colors"
+                                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] border border-text bg-text text-bg font-mono text-xs uppercase tracking-[0.12em] hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors"
                               >
                                 <Github size={14} aria-hidden="true" />
                                 <span>GitHub</span>
@@ -203,7 +203,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                                 href={project.demoUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] border border-rule-strong bg-paper-elevated text-ink font-mono text-xs uppercase tracking-[0.12em] hover:border-ink transition-colors"
+                                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] border border-border-strong bg-surface-2 text-text font-mono text-xs uppercase tracking-[0.12em] hover:border-text transition-colors"
                               >
                                 <ExternalLink size={14} aria-hidden="true" />
                                 <span>Live Demo</span>
@@ -223,16 +223,16 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
         {/* Compact Project Index */}
         {indexProjects.length > 0 && (
           <Reveal className="mt-14 md:mt-16">
-            <div className="flex items-center justify-between pb-4 border-b border-rule">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-ink-subtle">
+            <div className="flex items-center justify-between pb-4 border-b border-border">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">
                 Additional Research &amp; Competition Projects
               </h3>
-              <span className="font-mono text-xs text-ink-subtle">
+              <span className="font-mono text-xs text-subtle">
                 {indexProjects.length} ENTRIES
               </span>
             </div>
 
-            <div className="divide-y divide-rule border-b border-rule bg-paper">
+            <div className="divide-y divide-border border-b border-border bg-bg">
               {indexProjects.map((project) => {
                 const isExpanded = Boolean(expandedIds[project.id])
 
@@ -240,28 +240,28 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                   <article key={project.id} className="p-5 sm:p-7">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
                       <div className="lg:col-span-4 space-y-1">
-                        <div className="flex items-center gap-3 font-mono text-xs text-ink-subtle">
+                        <div className="flex items-center gap-3 font-mono text-xs text-subtle">
                           <span className="text-accent">{project.code}</span>
                           <span>/</span>
                           <span>{project.year}</span>
                         </div>
-                        <h4 className="font-display text-xl sm:text-2xl font-medium text-ink leading-snug">
+                        <h4 className="font-display text-xl sm:text-2xl font-medium text-text leading-snug">
                           {project.title}
                         </h4>
-                        <p className="font-mono text-[11px] text-ink-subtle">
+                        <p className="font-mono text-[11px] text-subtle">
                           {project.context}
                         </p>
                       </div>
 
                       <div className="lg:col-span-5 space-y-3">
-                        <p className="text-sm text-ink-muted leading-relaxed">
+                        <p className="text-sm text-muted leading-relaxed">
                           {project.description}
                         </p>
                         <ul className="flex flex-wrap gap-1.5" aria-label="Technology stack">
                           {project.tags.map((tag) => (
                             <li
                               key={tag}
-                              className="px-2 py-0.5 border border-rule bg-paper-elevated font-mono text-[11px] text-ink-muted"
+                              className="px-2 py-0.5 border border-border bg-surface-2 font-mono text-[11px] text-muted"
                             >
                               {tag}
                             </li>
@@ -275,7 +275,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-2 border border-rule bg-paper-elevated font-mono text-xs text-ink hover:border-ink transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 border border-border bg-surface-2 font-mono text-xs text-text hover:border-text transition-colors"
                           >
                             <Github size={13} aria-hidden="true" />
                             <span>Code</span>
@@ -286,7 +286,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                             href={project.demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-2 border border-rule bg-paper-elevated font-mono text-xs text-ink hover:border-ink transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 border border-border bg-surface-2 font-mono text-xs text-text hover:border-text transition-colors"
                           >
                             <ExternalLink size={13} aria-hidden="true" />
                             <span>Demo</span>
@@ -297,7 +297,7 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                           onClick={() => toggleExpand(project.id)}
                           aria-expanded={isExpanded}
                           aria-controls={`details-${project.id}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] border border-rule-strong bg-paper-elevated font-mono text-[11px] uppercase tracking-[0.12em] text-ink hover:border-ink hover:text-accent transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] border border-border-strong bg-surface-2 font-mono text-[11px] uppercase tracking-[0.12em] text-text hover:border-text hover:text-accent transition-colors"
                         >
                           <span>{isExpanded ? 'Close' : 'Case Details'}</span>
                           <ChevronDown
@@ -320,29 +320,29 @@ export function Projects({ projects, sectionNumber = '02' }: ProjectsProps) {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -6 }}
                           transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                          className="mt-5 pt-5 border-t border-rule grid grid-cols-1 md:grid-cols-3 gap-5 text-sm"
+                          className="mt-5 pt-5 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-5 text-sm"
                         >
                           <div>
-                            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle mb-1">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-1">
                               Problem
                             </p>
-                            <p className="text-ink-muted leading-relaxed">
+                            <p className="text-muted leading-relaxed">
                               {project.problem}
                             </p>
                           </div>
                           <div>
-                            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle mb-1">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-1">
                               My Contribution
                             </p>
-                            <p className="text-ink-muted leading-relaxed">
+                            <p className="text-muted leading-relaxed">
                               {project.contribution}
                             </p>
                           </div>
                           <div>
-                            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle mb-1">
+                            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle mb-1">
                               Technical Implementation
                             </p>
-                            <p className="text-ink-muted leading-relaxed">
+                            <p className="text-muted leading-relaxed">
                               {project.implementation}
                             </p>
                           </div>

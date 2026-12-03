@@ -4,6 +4,7 @@ import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { MotionProvider } from '@/components/ui/MotionPrimitives'
+import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import {
   personalInfo,
   navLinks,
@@ -90,6 +91,8 @@ export const metadata: Metadata = {
   },
 }
 
+const themeInitScript = `(function(){try{var k='portfolio-theme';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);if(t==='dark'){r.classList.add('dark');}else{r.classList.remove('dark');}var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m);}m.setAttribute('content',t==='dark'?'#111214':'#F6F4EF');}catch(e){}})();`
+
 export default function RootLayout({
   children,
 }: {
@@ -122,31 +125,37 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${newsreader.variable} ${dmSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-paper text-ink antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen flex flex-col bg-bg text-text antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <MotionProvider>
-          <Navbar
-            links={navLinks}
-            personalName={personalInfo.name}
-            monogram={personalInfo.monogram}
-            resumePath={resumePath}
-          />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer
-            personalName={personalInfo.name}
-            positioning={personalInfo.positioning}
-            location={personalInfo.location}
-            navLinks={navLinks}
-            socialLinks={socialLinks}
-          />
-        </MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <Navbar
+              links={navLinks}
+              personalName={personalInfo.name}
+              monogram={personalInfo.monogram}
+              resumePath={resumePath}
+            />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer
+              personalName={personalInfo.name}
+              positioning={personalInfo.positioning}
+              location={personalInfo.location}
+              navLinks={navLinks}
+              socialLinks={socialLinks}
+            />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
