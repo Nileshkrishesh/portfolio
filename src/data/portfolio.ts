@@ -167,7 +167,7 @@ export const personalInfo: PersonalInfo = {
     'B.Tech Computer Science (Robotics & AI) student at Lovely Professional University (9.06 CGPA) and Research Intern at CAIR, IIT Mandi, working on underwater robot path planning, embedded IoT systems, and applied machine learning.',
   bio: [
     'I am a B.Tech student in Computer Science Engineering (Robotics and AI) at Lovely Professional University (9.06 CGPA) and a Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), IIT Mandi.',
-    'My work sits at the boundary between physical hardware and statistical intelligence: from ESP32-based embedded sensor systems for elderly care and real-time lecture transcription to underwater robot path planning in Python and risk modeling developed during the Global Consumer Intelligence program at Matsuo Laboratory, University of Tokyo.',
+    'At CAIR, I work on path and trajectory planning for underwater robots using A* algorithms in Python. Outside the lab, I build ESP32-based embedded devices for healthcare and education, alongside machine learning models developed through the Global Consumer Intelligence program at Matsuo Laboratory, University of Tokyo.',
   ],
   location: 'Punjab, India',
   email: 'nileshkrishesh@gmail.com',
