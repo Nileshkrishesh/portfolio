@@ -220,11 +220,6 @@ export const aboutHighlights: AboutHighlight[] = [
     detail: 'Research Intern (Aug–Dec 2026) · Underwater robot path planning',
   },
   {
-    label: 'UTokyo GCI',
-    value: 'Rank 4 / 10 Finalists',
-    detail: 'LPU-GCI Finalist & Rank 285 / 2,500 Worldwide, Matsuo Lab',
-  },
-  {
     label: 'Hardware Hackathon',
     value: '2nd Place · DTU',
     detail: 'Human Device Interface Track at SemiXthon’26',
