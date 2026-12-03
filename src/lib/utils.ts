@@ -38,6 +38,14 @@ export function formatDate(date: string | Date): string {
  */
 export function isCurrentRole(endDate: string | null | undefined): boolean {
   if (!endDate || endDate.toLowerCase() === 'present') return true
+  const monthYearMatch = endDate.trim().match(/^([A-Za-z]+)\s+(\d{4})$/)
+  if (monthYearMatch) {
+    const startOfMonth = new Date(`${monthYearMatch[1]} 1, ${monthYearMatch[2]}`)
+    if (!Number.isNaN(startOfMonth.getTime())) {
+      const endOfMonth = new Date(startOfMonth.getFullYear(), startOfMonth.getMonth() + 1, 0, 23, 59, 59)
+      return endOfMonth >= new Date()
+    }
+  }
   const parsed = new Date(endDate)
   if (Number.isNaN(parsed.getTime())) return false
   return parsed >= new Date()

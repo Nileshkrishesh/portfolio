@@ -162,7 +162,7 @@ export const personalInfo: PersonalInfo = {
   title: 'Robotics & AI Engineering Student · Research Intern at CAIR, IIT Mandi',
   positioning: 'Robotics & AI Engineering',
   heroSummary:
-    'B.Tech Computer Science (Robotics & AI) student at Lovely Professional University and Research Intern at CAIR, IIT Mandi, building embedded IoT hardware and applied machine learning systems across healthcare, education, and risk analytics.',
+    'B.Tech Computer Science (Robotics & AI) student at Lovely Professional University (9.06 CGPA) and Research Intern at CAIR, IIT Mandi, working on underwater robot path planning, embedded IoT systems, and applied machine learning.',
   bio: [
     'I am a B.Tech student in Computer Science Engineering (Robotics and AI) at Lovely Professional University (9.06 CGPA) and a Research Intern at the Centre for Artificial Intelligence and Robotics (CAIR), IIT Mandi.',
     'My work sits at the boundary between physical hardware and statistical intelligence: from ESP32-based embedded sensor systems for elderly care and real-time lecture transcription to underwater robot path planning in Python and risk modeling developed during the Global Consumer Intelligence program at Matsuo Laboratory, University of Tokyo.',
@@ -215,12 +215,12 @@ export const aboutHighlights: AboutHighlight[] = [
   {
     label: 'Research Lab',
     value: 'CAIR, IIT Mandi',
-    detail: 'Selected Research Intern (Aug–Dec 2026) under Dr. Jagadeesh Kadiyam',
+    detail: 'Research Intern (Aug–Dec 2026) · Underwater robot path planning',
   },
   {
     label: 'UTokyo GCI',
     value: 'Rank 4 / 10 Finalists',
-    detail: 'LPU-GCI Finalist & Rank 285 Worldwide, Matsuo Laboratory',
+    detail: 'LPU-GCI Finalist & Rank 285 / 2,500 Worldwide, Matsuo Lab',
   },
   {
     label: 'Hardware Hackathon',
@@ -236,7 +236,7 @@ export const aboutHighlights: AboutHighlight[] = [
 
 export const focusAreas: string[] = [
   'Artificial Intelligence & Machine Learning',
-  'Robotics & Embedded Systems',
+  'Robotics, Path Planning & Embedded Systems',
   'IoT & Healthcare Technology',
   'Data Analytics & Business Intelligence',
 ]
@@ -262,6 +262,7 @@ export const skills: Skill[] = [
   { name: 'ESP32', category: 'Robotics & Embedded' },
   { name: 'Arduino', category: 'Robotics & Embedded' },
   { name: 'Raspberry Pi', category: 'Robotics & Embedded' },
+  { name: 'ROS2 (Learning)', category: 'Robotics & Embedded' },
 
   // AI/ML
   { name: 'Machine Learning', category: 'AI/ML' },
@@ -332,13 +333,13 @@ export const projects: Project[] = [
     code: 'PRJ-03',
     title: 'Home Credit Default Risk',
     category: 'Applied ML · Risk Modeling',
-    context: 'GCI Competition · Matsuo Lab, University of Tokyo',
+    context: 'GCI Competition · Matsuo Lab, University of Tokyo (Rank 285 / 2,500)',
     description:
-      'Machine learning pipeline predicting individual loan default probability from multidimensional financial and customer records.',
+      'Machine learning pipeline predicting individual loan default probability from multidimensional financial records; ranked 285 worldwide among 2,500 participants.',
     problem:
       'Evaluating creditworthiness for applicants with sparse or complex financial histories requires extracting reliable risk signals across heterogeneous, imbalanced tabular records.',
     contribution:
-      'Performed exploratory analysis and feature engineering across multidimensional customer financial tables, then trained and validated supervised risk-scoring models.',
+      'Performed exploratory analysis and feature engineering across multidimensional customer financial tables, then trained and validated supervised risk-scoring models, ranking 285 worldwide among 2,500 participants.',
     implementation:
       'Built a tabular ML pipeline in Python using pandas and scikit-learn to engineer domain risk ratios, handle missing credit records, and output calibrated default probabilities.',
     tags: ['Python', 'Machine Learning', 'Risk Analytics', 'Feature Engineering', 'pandas', 'scikit-learn'],
@@ -349,9 +350,9 @@ export const projects: Project[] = [
   {
     id: 'hr-analytics',
     code: 'PRJ-04',
-    title: 'Leveraging HR Analytics to Reduce Employee Attrition',
+    title: 'Business Proposal: HR Analytics for Employee Attrition',
     category: 'Data Analytics · Predictive Modeling',
-    context: 'Final Assignment · GCI Course 2025, Matsuo Lab (UTokyo)',
+    context: 'GCI Course 2025 · Matsuo Lab, University of Tokyo',
     description:
       'Predictive modeling and business proposal identifying attrition drivers and quantifying retention interventions through exploratory analysis and ML.',
     problem:
@@ -403,7 +404,7 @@ export const education: Education[] = [
     field: 'Computer Science Engineering (Robotics and AI)',
     location: 'Punjab, India',
     startDate: 'May 2025',
-    endDate: '2029',
+    endDate: 'Present',
     gpa: '9.06 / 10.0 CGPA',
     achievements: [
       'Specialization in Robotics and Artificial Intelligence',
@@ -481,7 +482,7 @@ export const achievements: Achievement[] = [
     title: 'Certificate of Merit – Quantum Computing Summer Course (QC101)',
     description:
       'Completed the Easy Track of QC101 organized by 4i Labs, IIT Guwahati. Ranked in the top 10% of participants and awarded Certificate of Merit for project evaluation.',
-    date: '2024',
+    date: '2026',
     category: 'Academic Course',
     metric: 'Top 10%',
     url: 'https://drive.google.com/file/d/1u-1DJ-0jRQe4uyM_5izHYq_wNJbPOswK/view?usp=drive_link',
@@ -511,7 +512,7 @@ export const certifications: Certification[] = [
     id: 'quantum-computing-iitg',
     name: 'QC101: Quantum Computing Summer Course (Certificate of Merit)',
     issuer: '4i Labs, IIT Guwahati',
-    date: '2024',
+    date: '2026',
     credentialId: 'Top 10% of participants',
     credentialUrl:
       'https://drive.google.com/file/d/1u-1DJ-0jRQe4uyM_5izHYq_wNJbPOswK/view?usp=drive_link',
@@ -570,6 +571,7 @@ export const certifications: Certification[] = [
     date: '2025',
     credentialUrl:
       'https://drive.google.com/file/d/1hhAOmQNpxfFCXZuX9MnfV_HKaBLrDGJW/view?usp=drive_link',
+    featured: true,
   },
   {
     id: 'advitiya-fastline',
