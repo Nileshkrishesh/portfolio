@@ -464,15 +464,6 @@ export const achievements: Achievement[] = [
     url: 'https://drive.google.com/file/d/1hhAOmQNpxfFCXZuX9MnfV_HKaBLrDGJW/view?usp=drive_link',
   },
   {
-    id: 'lpu-gci-rank4',
-    title: 'Rank 4 of 10 Finalists – LPU-GCI Competition',
-    description:
-      'Placed 4th among 10 finalists in the Lovely Professional University – Global Consumer Intelligence Competition conducted by Matsuo Laboratory, University of Tokyo.',
-    date: '2025',
-    category: 'Competition',
-    metric: 'Rank 4 / 10',
-  },
-  {
     id: 'gci-rank285',
     title: 'Rank 285 Worldwide – Global Consumer Intelligence Competition',
     description:

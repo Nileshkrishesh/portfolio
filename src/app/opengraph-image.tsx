@@ -114,7 +114,7 @@ export default async function OpenGraphImage() {
                 paddingTop: '24px',
               }}
             >
-              {['Underwater Path Planning', 'ESP32 & Embedded IoT', 'UTokyo GCI Finalist'].map(
+              {['Underwater Path Planning', 'ESP32 & Embedded IoT', "SemiXthon'26 · 2nd Place"].map(
                 (label) => (
                   <div
                     key={label}

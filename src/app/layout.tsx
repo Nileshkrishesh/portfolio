@@ -39,7 +39,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = getSiteUrl()
 
 const shareDescription =
-  'B.Tech Robotics & AI (9.06 CGPA) · Research Intern at CAIR, IIT Mandi · UTokyo GCI Finalist. Embedded IoT, path planning & ML.'
+  'B.Tech Robotics & AI (9.06 CGPA) · Research Intern at CAIR, IIT Mandi · SemiXthon’26 2nd Place. Embedded IoT, path planning & ML.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
