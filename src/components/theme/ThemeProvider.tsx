@@ -61,25 +61,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       root.classList.add('theme-ready')
     })
 
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-    const handleSystemChange = (e: MediaQueryListEvent) => {
-      let stored: string | null = null
-      try {
-        stored = localStorage.getItem(STORAGE_KEY)
-      } catch {
-        stored = null
-      }
-      if (stored !== 'light' && stored !== 'dark') {
-        const next: Theme = e.matches ? 'dark' : 'light'
-        setThemeState(next)
-        applyThemeToDom(next)
-      }
-    }
-
-    mediaQuery.addEventListener('change', handleSystemChange)
     return () => {
       cancelAnimationFrame(raf)
-      mediaQuery.removeEventListener('change', handleSystemChange)
     }
   }, [])
 

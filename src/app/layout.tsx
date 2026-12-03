@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   },
 }
 
-const themeInitScript = `(function(){try{var k='portfolio-theme';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.setAttribute('data-theme',t);if(t==='dark'){r.classList.add('dark');}else{r.classList.remove('dark');}var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m);}m.setAttribute('content',t==='dark'?'#111214':'#F6F4EF');}catch(e){}})();`
+const themeInitScript = `(function(){try{var k='portfolio-theme';var s=localStorage.getItem(k);var t=s==='dark'?'dark':'light';var r=document.documentElement;r.setAttribute('data-theme',t);if(t==='dark'){r.classList.add('dark');}else{r.classList.remove('dark');}var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');document.head.appendChild(m);}m.setAttribute('content',t==='dark'?'#111214':'#F6F4EF');}catch(e){}})();`
 
 export default function RootLayout({
   children,
