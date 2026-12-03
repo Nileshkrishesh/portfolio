@@ -1,89 +1,95 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import { AboutHighlight } from '@/data/portfolio'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import { Reveal } from '@/components/ui/MotionPrimitives'
 
 interface AboutProps {
-  bio: string
-  focusAreas?: string[]
-  philosophy?: string
+  bio: string[]
+  focusAreas: string[]
+  highlights: AboutHighlight[]
   sectionNumber?: string
 }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-}
-
-export function About({ bio, focusAreas, philosophy, sectionNumber = '01' }: AboutProps) {
-  // Don't render if no bio content
-  if (!bio) return null
+export function About({
+  bio,
+  focusAreas,
+  highlights,
+  sectionNumber = '01',
+}: AboutProps) {
+  if (!bio || bio.length === 0) return null
 
   return (
-    <section id="about" className="section-padding">
-      <div className="container-custom">
-        <SectionHeading title={`${sectionNumber} — About`} />
+    <section id="about" className="py-16 md:py-24 border-b border-rule">
+      <div className="container-editorial">
+        <SectionHeading
+          index={sectionNumber}
+          title="About"
+          subtitle="Hardware-software integration, applied machine learning, and research foundations."
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 mt-12">
-          {/* Left Column: Main Bio */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: '-100px' }}
-            className="space-y-6"
-          >
-            <div className="prose prose-lg max-w-none">
-              {bio.split('\n\n').map((paragraph, index) => (
-                <p key={index} className="text-text-secondary leading-relaxed text-base md:text-lg">
+        <div className="mt-10 md:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Editorial Prose + Focus Areas */}
+          <Reveal className="lg:col-span-7 space-y-8">
+            <div className="space-y-5 max-w-prose">
+              {bio.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="text-base md:text-lg text-ink-muted leading-[1.72]"
+                >
                   {paragraph}
                 </p>
               ))}
             </div>
-          </motion.div>
 
-          {/* Right Column: Supporting Detail */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ delay: 0.2 }}
-            className="space-y-8"
-          >
-            {/* Focus Areas */}
-            {focusAreas && focusAreas.length > 0 && (
-              <div>
-                <h3 className="text-xl font-serif font-semibold mb-4 text-text-primary">
-                  Focus Areas
+            {focusAreas.length > 0 && (
+              <div className="pt-6 border-t border-rule space-y-4">
+                <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-ink-subtle">
+                  Research &amp; Engineering Focus
                 </h3>
-                <ul className="space-y-3">
-                  {focusAreas.map((area, index) => (
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {focusAreas.map((area, idx) => (
                     <li
-                      key={index}
-                      className="text-text-secondary flex items-start gap-3"
+                      key={area}
+                      className="flex items-start gap-3 border border-rule bg-paper-elevated px-4 py-3 text-sm text-ink"
                     >
-                      <span className="text-accent mt-1">—</span>
+                      <span className="font-mono text-xs text-accent mt-0.5">
+                        0{idx + 1}
+                      </span>
                       <span>{area}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
+          </Reveal>
 
-            {/* Philosophy / Pull Quote */}
-            {philosophy && (
-              <div className="border-l-2 border-accent pl-6 py-2">
-                <p className="text-lg italic text-text-secondary leading-relaxed">
-                  &ldquo;{philosophy}&rdquo;
-                </p>
+          {/* Factual Highlights Ledger */}
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="border border-rule bg-paper-elevated divide-y divide-rule">
+              <div className="px-5 py-3 bg-paper-alt/70 flex items-center justify-between">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+                  Academic &amp; Lab Record
+                </span>
+                <span className="font-mono text-[11px] text-ink-subtle">
+                  VERIFIED
+                </span>
               </div>
-            )}
-          </motion.div>
+              {highlights.map((item) => (
+                <div key={item.label} className="p-5 space-y-1">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
+                      {item.label}
+                    </span>
+                    <span className="font-display text-xl font-medium text-ink text-right">
+                      {item.value}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

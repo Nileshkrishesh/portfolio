@@ -1,15 +1,17 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import * as Icons from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { useState } from 'react'
+import { Check, Copy, Download, ExternalLink, Mail } from 'lucide-react'
+import { ContactInfo, SocialLink } from '@/data/portfolio'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { SocialLink, ContactInfo } from '@/data/portfolio'
+import { CrosshairMark } from '@/components/ui/CrosshairMark'
+import { Reveal } from '@/components/ui/MotionPrimitives'
 
 interface ContactProps {
   contactInfo: ContactInfo
   email: string
   socialLinks: SocialLink[]
+  resumePath: string
   sectionNumber?: string
 }
 
@@ -17,97 +19,149 @@ export function Contact({
   contactInfo,
   email,
   socialLinks,
-  sectionNumber = '11',
+  resumePath,
+  sectionNumber = '06',
 }: ContactProps) {
-  // Don't render if no email
+  const [copied, setCopied] = useState(false)
+
   if (!email) return null
 
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+    } catch {
+      // Fallback for restricted clipboard contexts
+      const textarea = document.createElement('textarea')
+      textarea.value = email
+      textarea.setAttribute('readonly', '')
+      textarea.style.position = 'absolute'
+      textarea.style.left = '-9999px'
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textarea)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+    }
+  }
+
+  const externalChannels = socialLinks.filter(
+    (s) => !s.url.startsWith('mailto:')
+  )
+
   return (
-    <section id="contact" className="section-padding-small">
-      <div className="container-custom">
-        <SectionHeading title={`${sectionNumber} — Contact`} centered />
+    <section
+      id="contact"
+      className="py-16 md:py-24 bg-paper-alt/45"
+    >
+      <div className="container-editorial">
+        <SectionHeading
+          index={sectionNumber}
+          title="Contact"
+          subtitle={contactInfo.collaborationNote}
+        />
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-200px' }}
-          transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="mt-12 max-w-3xl mx-auto text-center space-y-8"
-        >
-          {/* Heading - Strong deliberate reveal */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-200px' }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="space-y-4"
-          >
-            <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif font-semibold">
-              {contactInfo.title}
-            </h3>
-            {contactInfo.subtitle && (
-              <p className="text-xl text-text-secondary">
-                {contactInfo.subtitle}
-              </p>
-            )}
-            {contactInfo.availability && (
-              <p className="text-text-secondary">{contactInfo.availability}</p>
-            )}
-          </motion.div>
+        <Reveal className="mt-10 md:mt-12">
+          <div className="relative border border-rule bg-paper p-6 sm:p-10 lg:p-12">
+            <CrosshairMark className="absolute -top-[7px] -left-[7px]" />
+            <CrosshairMark className="absolute -top-[7px] -right-[7px]" />
+            <CrosshairMark className="absolute -bottom-[7px] -left-[7px]" />
+            <CrosshairMark className="absolute -bottom-[7px] -right-[7px]" />
 
-          {/* Email Button */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-200px' }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <a href={`mailto:${email}`}>
-              <Button
-                variant="primary"
-                size="lg"
-                className="group bg-text-primary hover:bg-text-secondary text-background"
-              >
-                <Icons.Mail size={18} />
-                {email}
-              </Button>
-            </a>
-          </motion.div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-7 space-y-5">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                  {contactInfo.availability}
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-ink leading-[1.15]">
+                  {contactInfo.title}
+                </h3>
+                <p className="text-base text-ink-muted leading-relaxed max-w-2xl">
+                  {contactInfo.subtitle}
+                </p>
 
-          {/* Social Links */}
-          {socialLinks && socialLinks.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: '-200px' }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="pt-8"
-            >
-              <p className="text-sm text-text-secondary mb-6">
-                Or connect with me on
-              </p>
-              <div className="flex justify-center gap-4">
-                {socialLinks.map((social) => {
-                  const Icon = (Icons as any)[social.icon] || Icons.Link
-                  return (
-                    <motion.a
-                      key={social.name}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="p-4 rounded-full bg-background-alt hover:bg-accent hover:text-white transition-all duration-300 border border-border"
-                      aria-label={social.name}
-                    >
-                      <Icon size={24} />
-                    </motion.a>
-                  )
-                })}
+                {/* Primary Email + Copy Action */}
+                <div className="pt-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                  <a
+                    href={`mailto:${email}`}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] bg-ink text-paper font-mono text-xs tracking-[0.06em] hover:bg-accent transition-colors"
+                  >
+                    <Mail size={15} aria-hidden="true" />
+                    <span>{email}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[44px] border border-rule-strong bg-paper-elevated font-mono text-xs uppercase tracking-[0.12em] text-ink hover:border-ink transition-colors"
+                  >
+                    {copied ? (
+                      <>
+                        <Check size={14} className="text-accent" aria-hidden="true" />
+                        <span className="text-accent">Copied Email</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={14} aria-hidden="true" />
+                        <span>Copy Address</span>
+                      </>
+                    )}
+                  </button>
+
+                  <span className="sr-only" aria-live="polite">
+                    {copied ? `Email address ${email} copied to clipboard` : ''}
+                  </span>
+                </div>
               </div>
-            </motion.div>
-          )}
-        </motion.div>
+
+              {/* Right Channel Ledger */}
+              <div className="lg:col-span-5 border border-rule bg-paper-elevated divide-y divide-rule">
+                <div className="px-5 py-3 bg-paper-alt/70 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+                  Direct Links &amp; Dossier
+                </div>
+
+                <a
+                  href={resumePath}
+                  download
+                  className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-ink hover:bg-paper transition-colors group"
+                >
+                  <span className="font-medium">Download Curriculum Vitae (PDF)</span>
+                  <Download
+                    size={15}
+                    aria-hidden="true"
+                    className="text-ink-subtle group-hover:text-accent transition-colors"
+                  />
+                </a>
+
+                {externalChannels.map((channel) => (
+                  <a
+                    key={channel.name}
+                    href={channel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-ink hover:bg-paper transition-colors group"
+                  >
+                    <div>
+                      <span className="font-medium block">{channel.name}</span>
+                      {channel.handle && (
+                        <span className="font-mono text-xs text-ink-subtle">
+                          {channel.handle}
+                        </span>
+                      )}
+                    </div>
+                    <ExternalLink
+                      size={14}
+                      aria-hidden="true"
+                      className="text-ink-subtle group-hover:text-accent transition-colors"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

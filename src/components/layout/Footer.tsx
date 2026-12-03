@@ -1,75 +1,94 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import * as Icons from 'lucide-react'
-import { SocialLink } from '@/data/portfolio'
+import { NavLink, SocialLink } from '@/data/portfolio'
 
 interface FooterProps {
-  socialLinks: SocialLink[]
   personalName: string
+  positioning: string
+  location: string
+  navLinks: NavLink[]
+  socialLinks: SocialLink[]
 }
 
-export function Footer({ socialLinks, personalName }: FooterProps) {
-  const currentYear = new Date().getFullYear()
+export function Footer({
+  personalName,
+  positioning,
+  location,
+  navLinks,
+  socialLinks,
+}: FooterProps) {
+  const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-background-alt border-t border-border">
-      <div className="container-custom py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-          {/* Brand */}
-          <div className="space-y-4">
-            <h3 className="text-2xl font-serif font-semibold">{personalName}</h3>
-            <p className="text-text-secondary">
-              Building elegant digital experiences that matter.
+    <footer className="border-t border-rule bg-paper-alt/60">
+      <div className="container-editorial py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-rule">
+          <div className="md:col-span-4 space-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-subtle">
+              COLOPHON // PORTFOLIO
+            </p>
+            <p className="font-display text-2xl font-medium text-ink">
+              {personalName}
+            </p>
+            <p className="text-sm text-ink-muted">
+              {positioning} · {location}
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-text-primary">Quick Links</h4>
-            <ul className="space-y-2">
-              {['About', 'Experience', 'Projects', 'Contact'].map((link) => (
-                <li key={link}>
+          <div className="md:col-span-4 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-subtle">
+              Index
+            </p>
+            <ul className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm">
+              {navLinks.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={`#${link.toLowerCase()}`}
-                    className="text-text-secondary hover:text-accent transition-colors"
+                    href={link.href}
+                    className="text-ink-muted hover:text-accent transition-colors inline-flex items-center gap-1.5 py-0.5"
                   >
-                    {link}
+                    <span className="font-mono text-[11px] text-ink-subtle">
+                      {link.index}
+                    </span>
+                    <span>{link.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h4 className="font-semibold text-text-primary">Connect</h4>
-            <div className="flex gap-4">
-              {socialLinks.map((social) => {
-                const Icon = (Icons as any)[social.icon] || Icons.Link
-                return (
-                  <motion.a
-                    key={social.name}
+          <div className="md:col-span-4 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-subtle">
+              Channels
+            </p>
+            <ul className="space-y-2 text-sm">
+              {socialLinks.map((social) => (
+                <li key={social.name}>
+                  <a
                     href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="p-3 rounded-full bg-background hover:bg-accent hover:text-white transition-colors"
-                    aria-label={social.name}
+                    target={social.url.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={social.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                    className="text-ink-muted hover:text-accent transition-colors inline-flex items-center justify-between gap-4 w-full py-0.5"
                   >
-                    <Icon size={20} />
-                  </motion.a>
-                )
-              })}
-            </div>
+                    <span>{social.name}</span>
+                    {social.handle && (
+                      <span className="font-mono text-xs text-ink-subtle break-all text-right">
+                        {social.handle}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-border text-center text-text-secondary text-sm">
-          <p>© {currentYear} {personalName}. All rights reserved.</p>
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs font-mono text-ink-subtle">
+          <p>© {year} {personalName}. Built with Next.js &amp; TypeScript.</p>
+          <a
+            href="#hero"
+            className="hover:text-ink transition-colors uppercase tracking-wider"
+          >
+            Back to top ↑
+          </a>
         </div>
       </div>
     </footer>

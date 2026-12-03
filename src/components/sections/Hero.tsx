@@ -1,258 +1,197 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { ArrowRight, Mail } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/utils'
+import Link from 'next/link'
+import { m } from 'framer-motion'
+import { ArrowRight, Download, Github, Linkedin } from 'lucide-react'
+import { PersonalInfo, SocialLink } from '@/data/portfolio'
+import { CrosshairMark } from '@/components/ui/CrosshairMark'
+import { HeroSchematic } from '@/components/sections/HeroSchematic'
+import {
+  EDITORIAL_EASE,
+  fadeUpVariant,
+  staggerContainerVariant,
+} from '@/components/ui/MotionPrimitives'
 
 interface HeroProps {
-  firstName: string
-  lastName: string
-  role: string
-  intro: string
-  profileImage?: string
+  personalInfo: PersonalInfo
+  socialLinks: SocialLink[]
+  resumePath: string
   degree?: string
   university?: string
-  stats?: Array<{
-    value: number
-    label: string
-    suffix?: string
-  }>
-  openToOpportunities?: boolean
-}
-
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
-  },
-}
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.25, 0.46, 0.45, 0.94], // Custom easeOut
-    },
-  },
-}
-
-const fadeIn = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      ease: 'easeOut',
-    },
-  },
-}
-
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.95 },
-  show: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.6,
-      ease: [0.34, 1.56, 0.64, 1], // Gentle scale
-    },
-  },
 }
 
 export function Hero({
-  firstName,
-  lastName,
-  role,
-  intro,
-  profileImage,
+  personalInfo,
+  socialLinks,
+  resumePath,
   degree,
   university,
-  stats,
-  openToOpportunities = false,
 }: HeroProps) {
-  const handleScrollToWork = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  const handleScrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const github = socialLinks.find((s) => s.name === 'GitHub')
+  const linkedin = socialLinks.find((s) => s.name === 'LinkedIn')
 
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center relative pt-20"
+      className="relative pt-24 pb-16 md:pt-28 md:pb-24 lg:pt-32 lg:pb-24 drafting-grid border-b border-rule"
     >
-      {/* Subtle radial fade for text readability - ensures WCAG AA compliance */}
-      <div className="absolute inset-0 bg-gradient-radial from-background/98 via-background/95 to-background/90 pointer-events-none" />
+      <div className="container-editorial">
+        <div className="relative border border-rule bg-paper p-5 sm:p-8 lg:p-12">
+          {/* Drafting Corner Crosshairs */}
+          <CrosshairMark className="absolute -top-[7px] -left-[7px]" />
+          <CrosshairMark className="absolute -top-[7px] -right-[7px]" />
+          <CrosshairMark className="absolute -bottom-[7px] -left-[7px]" />
+          <CrosshairMark className="absolute -bottom-[7px] -right-[7px]" />
 
-      <div className="container-custom relative z-10">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-12 lg:gap-16 items-center"
-        >
-          {/* LEFT COLUMN */}
-          <div className="space-y-6 md:space-y-8">
-            {/* Eyebrow Label */}
-            {openToOpportunities && (
-              <motion.div variants={fadeIn}>
-                <span className="inline-block px-4 py-1.5 text-xs font-sans font-semibold uppercase tracking-[0.2em] text-accent border border-accent/30 rounded-full">
-                  Open to Opportunities
+          {/* Top Metadata Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-rule">
+            {personalInfo.openToOpportunities ? (
+              <div className="inline-flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-2 h-2 bg-accent"
+                />
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">
+                  {personalInfo.availabilityLabel}
                 </span>
-              </motion.div>
+              </div>
+            ) : (
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+                PORTFOLIO // {personalInfo.monogram}
+              </span>
             )}
 
-            {/* Name */}
-            <div className="space-y-2">
-              <motion.h1
-                variants={fadeUp}
-                className="font-serif font-semibold leading-[0.95] tracking-tight"
-              >
-                <span className="block text-text-primary">{firstName}</span>
-                <motion.span
-                  variants={fadeUp}
-                  className="block text-accent"
-                >
-                  {lastName}
-                </motion.span>
-              </motion.h1>
-
-              {/* Role */}
-              <motion.p
-                variants={fadeUp}
-                className="text-2xl md:text-3xl font-serif text-text-secondary mt-4"
-              >
-                {role}
-              </motion.p>
-            </div>
-
-            {/* Intro */}
-            <motion.p
-              variants={fadeUp}
-              className="text-lg md:text-xl text-text-secondary leading-relaxed max-w-2xl"
-            >
-              {intro}
-            </motion.p>
-
-            {/* Buttons */}
-            <motion.div
-              variants={container}
-              className="flex flex-wrap gap-4 pt-2"
-            >
-              <motion.div variants={fadeUp}>
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={handleScrollToWork}
-                  className={cn(
-                    'group bg-text-primary hover:bg-text-secondary text-background',
-                    'transition-all duration-300'
-                  )}
-                >
-                  View My Work
-                  <ArrowRight
-                    size={18}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </Button>
-              </motion.div>
-
-              <motion.div variants={fadeUp}>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  onClick={handleScrollToContact}
-                  className="group transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  <Mail size={18} />
-                  Get in Touch
-                </Button>
-              </motion.div>
-            </motion.div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+              {personalInfo.location} · B.TECH CSE (ROBOTICS &amp; AI)
+            </span>
           </div>
 
-          {/* RIGHT COLUMN */}
-          <div className="relative flex flex-col items-center lg:items-end gap-6">
-            {/* Profile Image Container */}
-            <motion.div
-              variants={scaleIn}
-              className="relative"
+          {/* Main Asymmetric Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Editorial Column */}
+            <m.div
+              variants={staggerContainerVariant}
+              initial="hidden"
+              animate="visible"
+              className="lg:col-span-7 space-y-6 lg:pr-4"
             >
-              {/* Image */}
-              <div className="relative rounded-[1.5rem] overflow-hidden border border-border bg-background-alt shadow-card">
-                {profileImage ? (
-                  <Image
-                    src={profileImage}
-                    alt={`${firstName} ${lastName} - ${role}`}
-                    width={400}
-                    height={533}
-                    priority
-                    className="w-full h-auto max-w-md aspect-[3/4] object-cover"
+              <m.p
+                variants={fadeUpVariant}
+                className="font-mono text-xs uppercase tracking-[0.18em] text-accent"
+              >
+                {personalInfo.positioning} · CAIR, IIT Mandi Research Intern
+              </m.p>
+
+              <m.h1
+                initial={{ opacity: 1, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-medium tracking-tight text-ink leading-[1.03]"
+              >
+                {personalInfo.name}
+              </m.h1>
+
+              <m.p
+                initial={{ opacity: 1, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.38, delay: 0.04, ease: EDITORIAL_EASE }}
+                className="text-base sm:text-lg lg:text-xl text-ink-muted leading-relaxed max-w-2xl"
+              >
+                {personalInfo.heroSummary}
+              </m.p>
+
+              {/* Primary & Secondary CTAs */}
+              <m.div
+                variants={fadeUpVariant}
+                className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2"
+              >
+                <Link
+                  href="#projects"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] bg-ink text-paper font-mono text-xs uppercase tracking-[0.14em] hover:bg-accent transition-colors duration-200 group"
+                >
+                  <span>Explore Projects</span>
+                  <ArrowRight
+                    size={15}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
                   />
-                ) : (
-                  <div className="w-full max-w-md aspect-[3/4] bg-background-alt flex items-center justify-center">
-                    <div className="text-center text-text-secondary p-8">
-                      <p className="text-sm">Profile photo</p>
-                      <p className="text-xs mt-2">Add to public/images/</p>
-                    </div>
+                </Link>
+
+                <a
+                  href={resumePath}
+                  download
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] border border-rule-strong bg-paper-elevated text-ink font-mono text-xs uppercase tracking-[0.14em] hover:border-ink hover:bg-paper-alt transition-colors duration-200"
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              </m.div>
+
+              {/* Direct Links & Academic Affiliation */}
+              <m.div
+                variants={fadeUpVariant}
+                className="pt-6 border-t border-rule flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4"
+              >
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  {github && (
+                    <a
+                      href={github.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-rule bg-paper-elevated text-xs font-mono text-ink hover:border-ink hover:text-accent transition-colors whitespace-nowrap"
+                    >
+                      <Github size={14} aria-hidden="true" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                  {linkedin && (
+                    <a
+                      href={linkedin.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] border border-rule bg-paper-elevated text-xs font-mono text-ink hover:border-ink hover:text-accent transition-colors whitespace-nowrap"
+                    >
+                      <Linkedin size={14} aria-hidden="true" />
+                      <span>LinkedIn</span>
+                    </a>
+                  )}
+                </div>
+
+                {degree && university && (
+                  <div className="text-xs font-mono text-ink-subtle leading-relaxed xl:text-right">
+                    <span className="text-ink block">{university}</span>
+                    <span>{degree}</span>
                   </div>
                 )}
-              </div>
+              </m.div>
+            </m.div>
 
-              {/* Degree Badge Pill */}
-              {degree && university && (
-                <motion.div
-                  variants={fadeUp}
-                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 lg:left-auto lg:right-8 lg:translate-x-0"
-                >
-                  <div className="bg-background border border-border rounded-full px-6 py-3 shadow-lg backdrop-blur-sm">
-                    <p className="text-sm font-medium text-text-primary whitespace-nowrap">
-                      {degree}
-                    </p>
-                    <p className="text-xs text-text-secondary whitespace-nowrap">
-                      {university}
-                    </p>
+            {/* Right Plate: Portrait + Kinematic Schematic */}
+            <div className="lg:col-span-5 space-y-4">
+              {personalInfo.image && (
+                <div className="border border-rule bg-paper-elevated p-3">
+                  <div className="relative aspect-[4/4.3] sm:aspect-[4/4.2] w-full overflow-hidden border border-rule bg-paper-alt">
+                    <Image
+                      src={personalInfo.image}
+                      alt={`Portrait of ${personalInfo.name}, Robotics and AI Engineering student`}
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 70vw, 440px"
+                      className="object-cover object-top"
+                    />
                   </div>
-                </motion.div>
-              )}
-            </motion.div>
-
-            {/* Stats Card */}
-            {stats && stats.length > 0 && (
-              <motion.div
-                variants={fadeUp}
-                className="w-full max-w-md lg:max-w-sm mt-8 lg:mt-4"
-              >
-                <div className="bg-background-alt border border-border rounded-card p-6 shadow-subtle">
-                  <div className="grid grid-cols-2 gap-6">
-                    {stats.map((stat, index) => (
-                      <div key={index} className="text-center">
-                        <div className="text-3xl md:text-4xl font-serif font-bold text-accent">
-                          {stat.value}
-                          {stat.suffix}
-                        </div>
-                        <div className="text-sm text-text-secondary mt-1">
-                          {stat.label}
-                        </div>
-                      </div>
-                    ))}
+                  <div className="pt-2.5 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle whitespace-nowrap">
+                    <span>FIG. 00 // PORTRAIT</span>
+                    <span>LPU · CAIR IIT MANDI</span>
                   </div>
                 </div>
-              </motion.div>
-            )}
+              )}
+
+              <HeroSchematic />
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

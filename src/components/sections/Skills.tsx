@@ -1,86 +1,66 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { Tag } from '@/components/ui/Tag'
+import { Skill, SkillCategory } from '@/data/portfolio'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { Skill } from '@/data/portfolio'
+import { Reveal } from '@/components/ui/MotionPrimitives'
 
 interface SkillsProps {
   skills: Skill[]
+  categories: SkillCategory[]
   sectionNumber?: string
 }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' },
-  },
-}
-
-export function Skills({ skills, sectionNumber = '03' }: SkillsProps) {
-  // Don't render if no skills
+export function Skills({
+  skills,
+  categories,
+  sectionNumber = '03',
+}: SkillsProps) {
   if (!skills || skills.length === 0) return null
 
-  // Group skills by category
-  const groupedSkills = skills.reduce((acc, skill) => {
-    const category = skill.category || 'Other'
-    if (!acc[category]) {
-      acc[category] = []
-    }
-    acc[category].push(skill)
-    return acc
-  }, {} as Record<string, Skill[]>)
-
-  const categories = Object.keys(groupedSkills)
+  const grouped = categories
+    .map((category) => ({
+      category,
+      items: skills.filter((s) => s.category === category),
+    }))
+    .filter((group) => group.items.length > 0)
 
   return (
-    <section id="skills" className="section-padding">
-      <div className="container-custom">
-        <SectionHeading title={`${sectionNumber} — Skills`} />
+    <section id="skills" className="py-16 md:py-24 border-b border-rule">
+      <div className="container-editorial">
+        <SectionHeading
+          index={sectionNumber}
+          title="Technical Skills"
+          subtitle="Core languages, hardware platforms, machine learning frameworks, and engineering tooling."
+        />
 
-        <div className="mt-12 space-y-12">
-          {categories.map((category, categoryIndex) => (
-            <motion.div
-              key={category}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ delay: categoryIndex * 0.15 }} // Staggered per category cluster
-            >
-              {/* Category Label */}
-              <h3 className="text-xl font-serif font-semibold mb-6 text-text-primary">
-                {category}
-              </h3>
+        <Reveal className="mt-10 md:mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule bg-paper-elevated">
+            {grouped.map((group, idx) => (
+              <div
+                key={group.category}
+                className="border-r border-b border-rule p-6 flex flex-col justify-between gap-5"
+              >
+                <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-rule">
+                  <h3 className="font-display text-xl font-medium text-ink">
+                    {group.category}
+                  </h3>
+                  <span className="font-mono text-[11px] text-accent">
+                    0{idx + 1}
+                  </span>
+                </div>
 
-              {/* Skills in this category */}
-              <div className="flex flex-wrap gap-3">
-                {groupedSkills[category].map((skill, skillIndex) => (
-                  <motion.div
-                    key={`${skill.name}-${skillIndex}`}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: categoryIndex * 0.1 + skillIndex * 0.05 }}
-                  >
-                    <Tag variant="accent">
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <li
+                      key={`${group.category}-${skill.name}`}
+                      className="px-3 py-1.5 border border-rule bg-paper font-mono text-xs text-ink"
+                    >
                       {skill.name}
-                      {skill.level && (
-                        <span className="ml-2 text-xs opacity-70">
-                          {skill.level === 'Expert' && '★★★'}
-                          {skill.level === 'Advanced' && '★★'}
-                          {skill.level === 'Intermediate' && '★'}
-                        </span>
-                      )}
-                    </Tag>
-                  </motion.div>
-                ))}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )

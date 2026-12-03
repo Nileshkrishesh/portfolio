@@ -1,30 +1,92 @@
 import type { Metadata } from 'next'
+import { Newsreader, DM_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
-import { PageBackground } from '@/components/layout/PageBackground'
-import { ScrollProgress } from '@/components/ui/ScrollProgress'
-import { MainContent } from '@/components/layout/MainContent'
-import { personalInfo, navLinks, socialLinks } from '@/data/portfolio'
+import { MotionProvider } from '@/components/ui/MotionPrimitives'
+import {
+  personalInfo,
+  navLinks,
+  socialLinks,
+  resumePath,
+  primaryUniversity,
+} from '@/data/portfolio'
+import { getSiteUrl } from '@/lib/site'
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
+})
+
+const siteUrl = getSiteUrl()
 
 export const metadata: Metadata = {
-  title: `${personalInfo.name} - Portfolio`,
-  description: personalInfo.intro,
-  keywords: ['portfolio', 'web developer', 'software engineer', 'developer'],
+  metadataBase: new URL(siteUrl),
+  title: `${personalInfo.name} — ${personalInfo.positioning}`,
+  description: personalInfo.heroSummary,
+  keywords: [
+    personalInfo.name,
+    'Robotics Engineering',
+    'Artificial Intelligence',
+    'Machine Learning',
+    'Embedded Systems',
+    'IIT Mandi CAIR',
+    'Lovely Professional University',
+    'ESP32',
+    'IoT',
+  ],
   authors: [{ name: personalInfo.name }],
   creator: personalInfo.name,
+  alternates: {
+    canonical: '/',
+  },
+  icons: {
+    icon: '/favicon.ico',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: '/',
-    siteName: `${personalInfo.name} - Portfolio`,
-    title: `${personalInfo.name} - ${personalInfo.title}`,
-    description: personalInfo.intro,
+    siteName: `${personalInfo.name} — Portfolio`,
+    title: `${personalInfo.name} — ${personalInfo.title}`,
+    description: personalInfo.heroSummary,
+    images: personalInfo.image
+      ? [
+          {
+            url: personalInfo.image,
+            width: 800,
+            height: 800,
+            alt: `${personalInfo.name} — ${personalInfo.positioning}`,
+          },
+        ]
+      : undefined,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${personalInfo.name} - ${personalInfo.title}`,
-    description: personalInfo.intro,
+    title: `${personalInfo.name} — ${personalInfo.title}`,
+    description: personalInfo.heroSummary,
+    images: personalInfo.image ? [personalInfo.image] : undefined,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 }
 
@@ -33,17 +95,58 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: personalInfo.name,
+    url: siteUrl,
+    email: `mailto:${personalInfo.email}`,
+    jobTitle: personalInfo.title,
+    description: personalInfo.heroSummary,
+    image: personalInfo.image ? `${siteUrl}${personalInfo.image}` : undefined,
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: personalInfo.location,
+    },
+    affiliation: primaryUniversity
+      ? {
+          '@type': 'CollegeOrUniversity',
+          name: primaryUniversity,
+        }
+      : undefined,
+    sameAs: socialLinks
+      .filter((s) => !s.url.startsWith('mailto:'))
+      .map((s) => s.url),
+  }
+
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-      </head>
-      <body>
-        <PageBackground />
-        <ScrollProgress />
-        <Navbar links={navLinks} personalName={personalInfo.name} />
-        <MainContent>{children}</MainContent>
-        <Footer socialLinks={socialLinks} personalName={personalInfo.name} />
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${dmSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
+      <body className="min-h-screen flex flex-col bg-paper text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <MotionProvider>
+          <Navbar
+            links={navLinks}
+            personalName={personalInfo.name}
+            monogram={personalInfo.monogram}
+            resumePath={resumePath}
+          />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer
+            personalName={personalInfo.name}
+            positioning={personalInfo.positioning}
+            location={personalInfo.location}
+            navLinks={navLinks}
+            socialLinks={socialLinks}
+          />
+        </MotionProvider>
       </body>
     </html>
   )

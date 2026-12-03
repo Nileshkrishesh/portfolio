@@ -9,32 +9,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: {
-          DEFAULT: 'var(--color-background)',
-          alt: 'var(--color-background-alt)',
+        paper: {
+          DEFAULT: 'var(--color-bg)',
+          alt: 'var(--color-surface)',
+          elevated: 'var(--color-surface-elevated)',
         },
-        text: {
-          primary: 'var(--color-text-primary)',
-          secondary: 'var(--color-text-secondary)',
+        ink: {
+          DEFAULT: 'var(--color-ink)',
+          muted: 'var(--color-ink-muted)',
+          subtle: 'var(--color-ink-subtle)',
         },
         accent: {
           DEFAULT: 'var(--color-accent)',
           hover: 'var(--color-accent-hover)',
           tint: 'var(--color-accent-tint)',
         },
-        border: {
+        rule: {
           DEFAULT: 'var(--color-border)',
+          strong: 'var(--color-border-strong)',
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
-        card: 'var(--radius-card)',
+        none: '0px',
+        xs: '2px',
+        sm: '4px',
+        DEFAULT: '2px',
       },
-      spacing: {
-        section: 'var(--spacing-section)',
+      maxWidth: {
+        container: '1280px',
       },
     },
   },

@@ -1,6 +1,0 @@
-# Allow all crawlers
-User-agent: *
-Allow: /
-
-# Sitemap location (update with your actual domain after deployment)
-Sitemap: https://your-domain.com/sitemap.xml

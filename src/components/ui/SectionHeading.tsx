@@ -1,39 +1,35 @@
-'use client'
-
 import { cn } from '@/lib/utils'
-import { motion } from 'framer-motion'
 
 interface SectionHeadingProps {
+  index: string
   title: string
   subtitle?: string
-  centered?: boolean
   className?: string
 }
 
 export function SectionHeading({
+  index,
   title,
   subtitle,
-  centered = false,
   className,
 }: SectionHeadingProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={cn(
-        'mb-12 lg:mb-16',
-        centered && 'text-center',
-        className
-      )}
-    >
-      <h2 className="text-balance font-serif">{title}</h2>
-      {subtitle && (
-        <p className="mt-4 text-lg md:text-xl text-text-secondary max-w-3xl">
-          {subtitle}
-        </p>
-      )}
-    </motion.div>
+    <div className={cn('pb-8 border-b border-rule', className)}>
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div className="space-y-2">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+            {index} / {title}
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-[2.75rem] font-medium tracking-tight text-ink leading-[1.1]">
+            {title}
+          </h2>
+        </div>
+        {subtitle && (
+          <p className="text-sm md:text-base text-ink-muted max-w-md md:text-right leading-relaxed">
+            {subtitle}
+          </p>
+        )}
+      </div>
+    </div>
   )
 }
