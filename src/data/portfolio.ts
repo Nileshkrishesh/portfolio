@@ -38,10 +38,12 @@ export interface NavLink {
 export type SkillCategory =
   | 'Languages'
   | 'Robotics & Embedded'
+  | 'CAD & Design'
   | 'AI/ML'
   | 'Computer Vision'
   | 'Web'
   | 'Tools'
+  | 'Currently Learning'
 
 export interface Skill {
   name: string
@@ -244,10 +246,12 @@ export const focusAreas: string[] = [
 export const skillCategories: SkillCategory[] = [
   'Languages',
   'Robotics & Embedded',
+  'CAD & Design',
   'AI/ML',
   'Computer Vision',
   'Web',
   'Tools',
+  'Currently Learning',
 ]
 
 export const skills: Skill[] = [
@@ -262,11 +266,14 @@ export const skills: Skill[] = [
   { name: 'ESP32', category: 'Robotics & Embedded' },
   { name: 'Arduino', category: 'Robotics & Embedded' },
   { name: 'Raspberry Pi', category: 'Robotics & Embedded' },
-  { name: 'ROS2 (Learning)', category: 'Robotics & Embedded' },
+
+  // CAD & Design
+  { name: 'Autodesk Fusion', category: 'CAD & Design' },
+  { name: 'AutoCAD', category: 'CAD & Design' },
+  { name: 'PTC Creo', category: 'CAD & Design' },
 
   // AI/ML
   { name: 'Machine Learning', category: 'AI/ML' },
-  { name: 'Deep Learning', category: 'AI/ML' },
   { name: 'NumPy', category: 'AI/ML' },
   { name: 'Pandas', category: 'AI/ML' },
   { name: 'Matplotlib', category: 'AI/ML' },
@@ -284,9 +291,11 @@ export const skills: Skill[] = [
   // Tools
   { name: 'Git/GitHub', category: 'Tools' },
   { name: 'MATLAB', category: 'Tools' },
-  { name: 'Autodesk Fusion', category: 'Tools' },
-  { name: 'AutoCAD', category: 'Tools' },
-  { name: 'PTC Creo', category: 'Tools' },
+
+  // Currently Learning
+  { name: 'Data Structures & Algorithms (C++)', category: 'Currently Learning' },
+  { name: 'Deep Learning', category: 'Currently Learning' },
+  { name: 'ROS2', category: 'Currently Learning' },
 ]
 
 export const projects: Project[] = [

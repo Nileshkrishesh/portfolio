@@ -28,35 +28,37 @@ export function Skills({
         <SectionHeading
           index={sectionNumber}
           title="Technical Skills"
-          subtitle="Core languages, hardware platforms, machine learning frameworks, and engineering tooling."
+          subtitle="Core languages, robotics hardware, CAD design, machine learning frameworks, and engineering tooling."
         />
 
         <Reveal className="mt-10 md:mt-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule bg-paper-elevated">
+          <div className="border border-rule bg-paper-elevated divide-y divide-rule">
             {grouped.map((group, idx) => (
               <div
                 key={group.category}
-                className="border-r border-b border-rule p-6 flex flex-col justify-between gap-5"
+                className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-5 sm:p-6 items-center"
               >
-                <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-rule">
+                <div className="md:col-span-4 flex items-baseline justify-between md:justify-start gap-3">
+                  <span className="font-mono text-xs text-accent">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                   <h3 className="font-display text-xl font-medium text-ink">
                     {group.category}
                   </h3>
-                  <span className="font-mono text-[11px] text-accent">
-                    0{idx + 1}
-                  </span>
                 </div>
 
-                <ul className="flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <li
-                      key={`${group.category}-${skill.name}`}
-                      className="px-3 py-1.5 border border-rule bg-paper font-mono text-xs text-ink"
-                    >
-                      {skill.name}
-                    </li>
-                  ))}
-                </ul>
+                <div className="md:col-span-8">
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((skill) => (
+                      <li
+                        key={`${group.category}-${skill.name}`}
+                        className="px-3 py-1.5 border border-rule bg-paper font-mono text-xs text-ink"
+                      >
+                        {skill.name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, Copy, Download, ExternalLink, Mail } from 'lucide-react'
+import { Check, Copy, Download, ExternalLink, Mail, Phone } from 'lucide-react'
 import { ContactInfo, SocialLink } from '@/data/portfolio'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { CrosshairMark } from '@/components/ui/CrosshairMark'
@@ -10,6 +10,7 @@ import { Reveal } from '@/components/ui/MotionPrimitives'
 interface ContactProps {
   contactInfo: ContactInfo
   email: string
+  phone?: string
   socialLinks: SocialLink[]
   resumePath: string
   sectionNumber?: string
@@ -18,6 +19,7 @@ interface ContactProps {
 export function Contact({
   contactInfo,
   email,
+  phone,
   socialLinks,
   resumePath,
   sectionNumber = '06',
@@ -134,6 +136,25 @@ export function Contact({
                     className="text-ink-subtle group-hover:text-accent transition-colors"
                   />
                 </a>
+
+                {phone && (
+                  <a
+                    href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                    className="flex items-center justify-between px-5 py-4 min-h-[48px] text-sm text-ink hover:bg-paper transition-colors group"
+                  >
+                    <div>
+                      <span className="font-medium block">Mobile</span>
+                      <span className="font-mono text-xs text-ink-subtle">
+                        {phone}
+                      </span>
+                    </div>
+                    <Phone
+                      size={14}
+                      aria-hidden="true"
+                      className="text-ink-subtle group-hover:text-accent transition-colors"
+                    />
+                  </a>
+                )}
 
                 {externalChannels.map((channel) => (
                   <a

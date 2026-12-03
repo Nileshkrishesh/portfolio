@@ -69,6 +69,7 @@ export default function HomePage() {
       <Contact
         contactInfo={contactInfo}
         email={personalInfo.email}
+        phone={personalInfo.phone}
         socialLinks={socialLinks}
         resumePath={resumePath}
         sectionNumber="06"
