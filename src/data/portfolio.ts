@@ -43,7 +43,6 @@ export type SkillCategory =
   | 'Computer Vision'
   | 'Web'
   | 'Tools'
-  | 'Currently Learning'
 
 export interface Skill {
   name: string
@@ -246,7 +245,6 @@ export const skillCategories: SkillCategory[] = [
   'Computer Vision',
   'Web',
   'Tools',
-  'Currently Learning',
 ]
 
 export const skills: Skill[] = [
@@ -255,9 +253,12 @@ export const skills: Skill[] = [
   { name: 'C++', category: 'Languages' },
   { name: 'C', category: 'Languages' },
   { name: 'JavaScript', category: 'Languages' },
+  { name: 'Data Structures & Algorithms', category: 'Languages' },
+  { name: 'Problem Solving', category: 'Languages' },
 
   // Robotics & Embedded
   { name: 'Embedded Systems', category: 'Robotics & Embedded' },
+  { name: 'ROS2', category: 'Robotics & Embedded' },
   { name: 'ESP32', category: 'Robotics & Embedded' },
   { name: 'Arduino', category: 'Robotics & Embedded' },
   { name: 'Raspberry Pi', category: 'Robotics & Embedded' },
@@ -269,6 +270,10 @@ export const skills: Skill[] = [
 
   // AI/ML
   { name: 'Machine Learning', category: 'AI/ML' },
+  { name: 'Deep Learning', category: 'AI/ML' },
+  { name: 'TensorFlow', category: 'AI/ML' },
+  { name: 'Large Language Models (LLMs)', category: 'AI/ML' },
+  { name: 'Generative AI', category: 'AI/ML' },
   { name: 'NumPy', category: 'AI/ML' },
   { name: 'Pandas', category: 'AI/ML' },
   { name: 'Matplotlib', category: 'AI/ML' },
@@ -278,19 +283,14 @@ export const skills: Skill[] = [
 
   // Web
   { name: 'React.js', category: 'Web' },
+  { name: 'Node.js', category: 'Web' },
+  { name: 'Flask', category: 'Web' },
   { name: 'HTML', category: 'Web' },
   { name: 'CSS', category: 'Web' },
-  { name: 'PostgreSQL', category: 'Web' },
-  { name: 'MongoDB', category: 'Web' },
 
   // Tools
   { name: 'Git/GitHub', category: 'Tools' },
   { name: 'MATLAB', category: 'Tools' },
-
-  // Currently Learning
-  { name: 'Data Structures & Algorithms (C++)', category: 'Currently Learning' },
-  { name: 'Deep Learning', category: 'Currently Learning' },
-  { name: 'ROS2', category: 'Currently Learning' },
 ]
 
 export const projects: Project[] = [
