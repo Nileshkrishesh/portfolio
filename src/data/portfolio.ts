@@ -408,7 +408,7 @@ export const education: Education[] = [
     field: 'Computer Science Engineering (Robotics and AI)',
     location: 'Punjab, India',
     startDate: 'May 2025',
-    endDate: 'Present',
+    endDate: '2029',
     gpa: '9.06 / 10.0 CGPA',
     achievements: [
       'Specialization in Robotics and Artificial Intelligence',
